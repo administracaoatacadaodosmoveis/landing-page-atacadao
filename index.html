@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atacadão dos Móveis — Lojas, Setores e Contato</title>
+<meta name="description" content="Encontre a loja Atacadão dos Móveis mais perto de você: endereços, horários e contato direto com Vendas, Montagem, Financeiro e SAC.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg: #0b0b0c;
+    --surface: #17171a;
+    --surface-2: #1f1f23;
+    --border: #2c2c31;
+    --yellow: #ffc82c;
+    --yellow-ink: #171208;
+    --blue: #3b82f6;
+    --text: #f5f5f2;
+    --muted: #a3a3ab;
+    --success: #22c55e;
+    --radius: 16px;
+    --display: 'Archivo Black', 'Inter', sans-serif;
+    --body: 'Inter', system-ui, sans-serif;
+    /* layout: sticky top bar -> hero -> store directory (search + cards) -> footer */
+  }
+
+  *{ box-sizing: border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+  img,svg{ max-width:100%; display:block; }
+  a{ color: inherit; }
+  h1,h2,h3{ font-family: var(--display); text-wrap: balance; line-height: 1.05; margin:0; }
+  button{ font-family: var(--body); }
+
+  .wrap{ max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    position: sticky; top:0; z-index: 20;
+    background: rgba(11,11,12,0.88);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    gap: 16px; padding: 14px 20px;
+  }
+  .logo{
+    font-family: var(--display);
+    font-size: clamp(16px, 2.4vw, 20px);
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .logo .dos{ color: var(--blue); }
+  .logo .main{ color: var(--yellow); }
+  .hours-pill{
+    display:flex; align-items:center; gap:8px;
+    background: var(--surface); border:1px solid var(--border);
+    border-radius: 999px; padding: 8px 14px;
+    font-size: 13px; color: var(--muted); font-weight:600;
+    white-space: nowrap;
+  }
+  .hours-pill .dot{
+    width:8px; height:8px; border-radius:50%; background: var(--success);
+    box-shadow: 0 0 0 3px rgba(34,197,94,0.2);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding: 56px 0 40px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-grid{
+    display:grid; gap: 28px;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items:center;
+  }
+  .badges{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
+  .badge{
+    display:inline-flex; align-items:center; gap:6px;
+    background: var(--surface); border:1px solid var(--border);
+    border-radius: 999px; padding:6px 12px; font-size:13px; font-weight:600; color: var(--text);
+  }
+  .badge .star{ color: var(--yellow); }
+  .hero h1{ font-size: clamp(32px, 5vw, 52px); }
+  .hero h1 .hl{ color: var(--yellow); }
+  .hero p.sub{ color: var(--muted); font-size: 17px; margin-top:16px; max-width: 46ch; }
+  .hero-cta{ display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    border-radius: 12px; padding: 13px 20px; font-weight:700; font-size:15px;
+    border: 1px solid transparent; cursor:pointer; text-decoration:none;
+    transition: transform .15s ease, filter .15s ease;
+  }
+  .btn:hover{ filter: brightness(1.08); transform: translateY(-1px); }
+  .btn-primary{ background: var(--yellow); color: var(--yellow-ink); }
+  .btn-ghost{ background: var(--surface); color: var(--text); border-color: var(--border); }
+  .hero-card{
+    background: linear-gradient(160deg, var(--surface) 0%, var(--surface-2) 100%);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+  }
+  .hero-stat-row{ display:flex; justify-content:space-between; gap:12px; margin-bottom: 18px; }
+  .hero-stat b{ font-family: var(--display); font-size: 26px; color: var(--yellow); display:block; }
+  .hero-stat span{ font-size: 12px; color: var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  .hero-card hr{ border:none; border-top:1px solid var(--border); margin: 18px 0; }
+  .hero-card .note{ font-size: 13px; color: var(--muted); }
+
+  /* ---------- Directory ---------- */
+  .directory{ padding: 48px 0 24px; }
+  .section-head{ display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-bottom: 22px; }
+  .section-head h2{ font-size: clamp(24px, 3.4vw, 32px); }
+  .section-head p{ color: var(--muted); margin: 6px 0 0; font-size:14.5px; }
+
+  .filters{
+    display:flex; gap:10px; flex-wrap:wrap; margin-bottom: 26px;
+  }
+  .filters input, .filters select{
+    background: var(--surface); border:1px solid var(--border); color: var(--text);
+    border-radius: 10px; padding: 11px 14px; font-size: 14px; font-family: var(--body);
+  }
+  .filters input{ flex: 1 1 220px; }
+  .filters input:focus, .filters select:focus{ outline: 2px solid var(--yellow); outline-offset: 1px; }
+
+  .store-grid{ display:grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  .store-card{
+    background: var(--surface); border:1px solid var(--border); border-radius: var(--radius);
+    overflow:hidden; display:flex; flex-direction:column;
+  }
+  .store-top{ padding: 20px 20px 16px; border-bottom: 1px solid var(--border); }
+  .store-name-row{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+  .store-name{ font-family: var(--display); font-size: 19px; }
+  .store-city{ font-size:12px; color: var(--yellow-ink); background: var(--yellow); border-radius:999px; padding:3px 10px; font-weight:800; white-space:nowrap; }
+  .store-addr{ color: var(--muted); font-size: 13.5px; margin-top:10px; display:flex; gap:8px; align-items:flex-start; }
+  .store-hours{ color: var(--muted); font-size: 13.5px; margin-top:6px; display:flex; gap:8px; align-items:center; }
+  .icon{ width:16px; height:16px; flex: 0 0 16px; margin-top:2px; opacity:.85; }
+  .store-actions{ padding: 14px 20px; display:flex; gap:10px; flex-wrap:wrap; }
+  .link-btn{
+    font-size: 13px; font-weight:700; border-radius:9px; padding: 9px 12px;
+    background: var(--surface-2); border:1px solid var(--border); text-decoration:none;
+    display:inline-flex; align-items:center; gap:6px;
+  }
+  .link-btn:hover{ border-color: var(--yellow); }
+
+  .sectors{ padding: 4px 20px 20px; display:flex; flex-direction:column; gap:10px; }
+  .sector{ background: var(--surface-2); border:1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+  .sector-head{ display:flex; justify-content:space-between; align-items:center; }
+  .sector-head h4{ font-family: var(--body); font-size: 14px; font-weight:800; margin:0; }
+  .sector-contacts{ display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+  .contact-btn{
+    width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    border:1px solid var(--border); background: var(--surface); text-decoration:none;
+  }
+  .contact-btn.whatsapp:hover{ background:#22c55e; border-color:#22c55e; }
+  .contact-btn.email:hover{ background: var(--blue); border-color: var(--blue); }
+  .contact-btn.phone:hover{ background: var(--yellow); border-color: var(--yellow); }
+  .contact-btn svg{ width:16px; height:16px; }
+
+  .empty{ color: var(--muted); font-size:14px; padding: 30px; text-align:center; border:1px dashed var(--border); border-radius: 12px; }
+
+  .placeholder-note{
+    margin-top: 28px; background: rgba(255,200,44,0.08); border:1px solid rgba(255,200,44,0.35);
+    border-radius: 12px; padding: 14px 16px; font-size: 13px; color: #ffe39a;
+  }
+
+  footer{ border-top: 1px solid var(--border); margin-top: 48px; padding: 32px 0 40px; }
+  .footer-inner{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; align-items:center; }
+  .footer-inner .logo{ font-size:16px; }
+  .social-row{ display:flex; gap:10px; }
+  .social-row a{
+    width:36px; height:36px; border-radius:50%; border:1px solid var(--border); background: var(--surface);
+    display:flex; align-items:center; justify-content:center; text-decoration:none;
+  }
+  .social-row a:hover{ border-color: var(--yellow); }
+  .copy{ color: var(--muted); font-size:12.5px; margin-top:18px; }
+
+  @media (max-width: 860px){
+    .hero-grid{ grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="logo"><span class="main">ATACADÃO</span> <span class="dos">DOS</span> <span class="main">MÓVEIS</span></div>
+    <div class="hours-pill"><span class="dot"></span><span id="hoursLabel">Aberto agora · 9h às 19h</span></div>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="badges">
+        <span class="badge"><span class="star">★</span> A maior variedade de móveis e estofados</span>
+        <span class="badge"><span class="star">★</span> O melhor preço do mercado</span>
+      </div>
+      <h1>Encontre a loja <span class="hl">Atacadão dos Móveis</span> mais perto de você</h1>
+      <p class="sub">Endereços, horários e contato direto de cada loja e setor — Vendas, Montagem, Financeiro e SAC — num único lugar.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#lojas">Ver lojas e contatos</a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/atacadaodosmoveis_original/" target="_blank" rel="noopener">Seguir no Instagram</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-stat-row">
+        <div class="hero-stat"><b id="statLojas">3</b><span>Lojas</span></div>
+        <div class="hero-stat"><b id="statSetores">12</b><span>Setores</span></div>
+        <div class="hero-stat"><b>37,7mil</b><span>Seguidores</span></div>
+      </div>
+      <hr>
+      <p class="note">Horários e contatos são mantidos pela própria equipe do Atacadão dos Móveis e podem ser atualizados a qualquer momento.</p>
+    </div>
+  </div>
+</section>
+
+<section class="directory" id="lojas">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>Nossas lojas</h2>
+        <p>Toque num setor para ver os contatos de WhatsApp, e-mail e telefone.</p>
+      </div>
+    </div>
+
+    <div class="filters">
+      <input id="search" type="text" placeholder="Buscar por loja, bairro ou cidade...">
+      <select id="cityFilter">
+        <option value="">Todas as cidades</option>
+      </select>
+    </div>
+
+    <div class="store-grid" id="storeGrid"></div>
+    <div class="placeholder-note" id="placeholderNote">
+      Os endereços, telefones e horários abaixo ainda são dados de exemplo. Para atualizar, edite o arquivo <code>data/lojas.json</code> deste repositório (ou peça para o Claude atualizar).
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div class="logo"><span class="main">ATACADÃO</span> <span class="dos">DOS</span> <span class="main">MÓVEIS</span></div>
+    <div class="social-row">
+      <a href="https://www.instagram.com/atacadaodosmoveis_original/" target="_blank" rel="noopener" aria-label="Instagram Original">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="wrap copy">© <span id="year"></span> Atacadão dos Móveis. Todos os direitos reservados.</div>
+</footer>
+
+<script>
+(function(){
+  var LOJAS = [];
+
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+    });
+  }
+
+  function iconWhatsapp(){
+    return '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11 11 0 0 0 3.2 17L2 22l5.2-1.4A11 11 0 1 0 20.5 3.5Zm-8.4 17a9 9 0 0 1-4.6-1.3l-.3-.2-3 .8.8-3-.2-.3A9 9 0 1 1 12.1 20.5Zm5-6.8c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.5.1-.6l.4-.5c.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.7 1.9-1.3.2-.6.2-1.1.2-1.3 0-.1-.2-.2-.5-.3Z"/></svg>';
+  }
+  function iconMail(){
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
+  }
+  function iconPhone(){
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L7.9 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2Z"/></svg>';
+  }
+  function iconPin(){
+    return '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
+  }
+  function iconClock(){
+    return '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>';
+  }
+
+  function renderStores(list){
+    var grid = document.getElementById('storeGrid');
+    if(!list.length){
+      grid.innerHTML = '<div class="empty">Nenhuma loja cadastrada ainda.</div>';
+      return;
+    }
+    grid.innerHTML = list.map(function(loja){
+      var mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(loja.nome + ' ' + loja.endereco);
+      var sectorsHtml = loja.setores.map(function(s){
+        var wa = 'https://wa.me/' + s.whatsapp;
+        return '<div class="sector">' +
+          '<div class="sector-head"><h4>' + esc(s.nome) + '</h4></div>' +
+          '<div class="sector-contacts">' +
+            '<a class="contact-btn whatsapp" href="' + wa + '" target="_blank" rel="noopener" title="WhatsApp ' + esc(s.nome) + '">' + iconWhatsapp() + '</a>' +
+            '<a class="contact-btn email" href="mailto:' + esc(s.email) + '" title="E-mail ' + esc(s.nome) + '">' + iconMail() + '</a>' +
+            '<a class="contact-btn phone" href="tel:' + esc(s.tel) + '" title="Telefone ' + esc(s.nome) + '">' + iconPhone() + '</a>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      return '<div class="store-card" data-city="' + esc(loja.cidade) + '">' +
+        '<div class="store-top">' +
+          '<div class="store-name-row"><div class="store-name">' + esc(loja.nome) + '</div><span class="store-city">' + esc(loja.cidade) + '</span></div>' +
+          '<div class="store-addr">' + iconPin() + '<span>' + esc(loja.endereco) + '</span></div>' +
+          '<div class="store-hours">' + iconClock() + '<span>' + esc(loja.horario) + '</span></div>' +
+        '</div>' +
+        '<div class="store-actions">' +
+          '<a class="link-btn" href="' + mapsUrl + '" target="_blank" rel="noopener">Ver no mapa</a>' +
+        '</div>' +
+        '<div class="sectors">' + sectorsHtml + '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function populateCityFilter(){
+    var sel = document.getElementById('cityFilter');
+    sel.innerHTML = '<option value="">Todas as cidades</option>';
+    var cities = Array.from(new Set(LOJAS.map(function(l){ return l.cidade; })));
+    cities.forEach(function(c){
+      var opt = document.createElement('option');
+      opt.value = c; opt.textContent = c;
+      sel.appendChild(opt);
+    });
+  }
+
+  function applyFilters(){
+    var q = (document.getElementById('search').value || '').toLowerCase();
+    var city = document.getElementById('cityFilter').value;
+    var filtered = LOJAS.filter(function(l){
+      var matchesQ = !q || (l.nome + ' ' + l.cidade + ' ' + l.endereco).toLowerCase().indexOf(q) !== -1;
+      var matchesCity = !city || l.cidade === city;
+      return matchesQ && matchesCity;
+    });
+    renderStores(filtered);
+  }
+
+  function updateHoursBadge(){
+    var now = new Date();
+    var h = now.getHours();
+    var open = h >= 9 && h < 19;
+    document.getElementById('hoursLabel').textContent = open ? 'Aberto agora · 9h às 19h' : 'Fechado agora · abre às 9h';
+  }
+
+  function updateStats(){
+    document.getElementById('statLojas').textContent = LOJAS.length;
+    document.getElementById('statSetores').textContent = LOJAS.reduce(function(acc,l){ return acc + (l.setores ? l.setores.length : 0); }, 0);
+  }
+
+  function boot(lojas){
+    LOJAS = lojas.slice().sort(function(a,b){ return (a.ordem||0) - (b.ordem||0); });
+    document.getElementById('year').textContent = new Date().getFullYear();
+    updateHoursBadge();
+    updateStats();
+    populateCityFilter();
+    renderStores(LOJAS);
+    document.getElementById('search').addEventListener('input', applyFilters);
+    document.getElementById('cityFilter').addEventListener('change', applyFilters);
+
+    var hasRealData = LOJAS.some(function(l){ return l.endereco && l.endereco.indexOf('[confirmar') === -1; });
+    if(hasRealData) document.getElementById('placeholderNote').style.display = 'none';
+  }
+
+  fetch('data/lojas.json')
+    .then(function(r){ return r.json(); })
+    .then(boot)
+    .catch(function(){ boot([]); });
+})();
+</script>
+
+</body>
+</html>

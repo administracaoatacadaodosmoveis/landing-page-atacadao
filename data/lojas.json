@@ -1,0 +1,44 @@
+[
+  {
+    "id": "original",
+    "nome": "Atacadão dos Móveis — Original",
+    "cidade": "Porto Alegre",
+    "endereco": "[confirmar endereço com a equipe]",
+    "horario": "Seg a Sáb · 9h às 19h",
+    "ordem": 1,
+    "setores": [
+      { "nome": "Vendas", "whatsapp": "5551900000001", "email": "vendas.original@atacadaodosmoveis.com.br", "tel": "+555100000001" },
+      { "nome": "Montagem", "whatsapp": "5551900000002", "email": "montagem.original@atacadaodosmoveis.com.br", "tel": "+555100000002" },
+      { "nome": "Financeiro", "whatsapp": "5551900000003", "email": "financeiro.original@atacadaodosmoveis.com.br", "tel": "+555100000003" },
+      { "nome": "SAC", "whatsapp": "5551900000004", "email": "sac.original@atacadaodosmoveis.com.br", "tel": "+555100000004" }
+    ]
+  },
+  {
+    "id": "bento",
+    "nome": "Atacadão dos Móveis — Bento Gonçalves",
+    "cidade": "Bento Gonçalves",
+    "endereco": "[confirmar endereço com a equipe]",
+    "horario": "Seg a Sáb · 9h às 19h",
+    "ordem": 2,
+    "setores": [
+      { "nome": "Vendas", "whatsapp": "5554900000001", "email": "vendas.bento@atacadaodosmoveis.com.br", "tel": "+555400000001" },
+      { "nome": "Montagem", "whatsapp": "5554900000002", "email": "montagem.bento@atacadaodosmoveis.com.br", "tel": "+555400000002" },
+      { "nome": "Financeiro", "whatsapp": "5554900000003", "email": "financeiro.bento@atacadaodosmoveis.com.br", "tel": "+555400000003" },
+      { "nome": "SAC", "whatsapp": "5554900000004", "email": "sac.bento@atacadaodosmoveis.com.br", "tel": "+555400000004" }
+    ]
+  },
+  {
+    "id": "partenon",
+    "nome": "Atacadão dos Móveis — Partenon",
+    "cidade": "Porto Alegre",
+    "endereco": "[confirmar endereço com a equipe]",
+    "horario": "Seg a Sáb · 9h às 19h",
+    "ordem": 3,
+    "setores": [
+      { "nome": "Vendas", "whatsapp": "5551900000005", "email": "vendas.partenon@atacadaodosmoveis.com.br", "tel": "+555100000005" },
+      { "nome": "Montagem", "whatsapp": "5551900000006", "email": "montagem.partenon@atacadaodosmoveis.com.br", "tel": "+555100000006" },
+      { "nome": "Financeiro", "whatsapp": "5551900000007", "email": "financeiro.partenon@atacadaodosmoveis.com.br", "tel": "+555100000007" },
+      { "nome": "SAC", "whatsapp": "5551900000008", "email": "sac.partenon@atacadaodosmoveis.com.br", "tel": "+555100000008" }
+    ]
+  }
+]
