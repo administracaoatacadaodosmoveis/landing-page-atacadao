@@ -30,8 +30,15 @@ projeto peça explicitamente para mudar a identidade visual.
 
 - `index.html` — página única (HTML/CSS/JS), sem build step, sem dependências
   externas além de fontes do Google Fonts. Lê os dados via `fetch` dos arquivos
-  em `data/`. Seções: topo (hero + painel Televendas) → Nossas lojas →
-  Atendimento (abas "SAC" e "Setores do Atacadão") → Siga no Instagram → rodapé.
+  em `data/`. Seções: menu no topo → hero (painel Televendas) →
+  Explore os ambientes (cenas SVG interativas Sala/Quarto/Cozinha & Jantar com
+  pontos clicáveis que abrem o WhatsApp do Televendas com mensagem pronta;
+  textos em `var AMBIENTES`) → Nossas lojas → Atendimento (abas "SAC" e
+  "Setores do Atacadão") → Siga no Instagram → rodapé. Botão flutuante de
+  WhatsApp e animações ao rolar (desligadas com "reduzir movimento"). As cenas
+  são ilustrações de propósito: sem fotos reais dos produtos, não usar fotos de
+  banco de imagens nem inventar preços/modelos. Se o dono mandar fotos reais,
+  elas podem substituir as ilustrações.
   O horário do selo "Aberto/Fechado agora" fica em `var HORARIO` (hora de
   Brasília).
 - `data/lojas.json` — lojas físicas: endereço, e-mail da loja, horário,

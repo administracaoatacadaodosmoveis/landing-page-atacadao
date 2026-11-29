@@ -30,6 +30,8 @@
 
   *{ box-sizing: border-box; }
   html,body{ margin:0; padding:0; }
+  html{ scroll-padding-top: 76px; }
+  @media (prefers-reduced-motion: no-preference){ html{ scroll-behavior: smooth; } }
   body{
     background: var(--bg);
     color: var(--text);
@@ -61,7 +63,12 @@
     letter-spacing: 0.01em;
     white-space: nowrap;
   }
+  .logo{ text-decoration: none; }
   .logo .dos{ color: var(--blue); }
+  .topnav{ display:flex; gap: 4px; margin-left: auto; margin-right: 8px; }
+  .topnav a{ text-decoration:none; color: var(--muted); font-weight: 700; font-size: 14px; padding: 8px 12px; border-radius: 9px; transition: color .15s, background .15s; }
+  .topnav a:hover{ color: var(--text); background: var(--surface); }
+  @media (max-width: 900px){ .topnav{ display:none; } }
   .logo .main{ color: var(--yellow); }
   .hours-pill{
     display:flex; align-items:center; gap:8px;
@@ -245,6 +252,85 @@
     border-radius: 12px; padding: 14px 16px; font-size: 13px; color: #ffe39a;
   }
 
+  /* ---------- Ambientes interativos ---------- */
+  .amb{ padding: 56px 0 32px; }
+  .amb .section-head .eyebrow{ margin-bottom: 10px; }
+  .amb-grid{ display:grid; grid-template-columns: 1.55fr 1fr; gap: 20px; align-items: stretch; }
+  .amb-stage{
+    position:relative; border-radius: 20px; overflow:hidden; border:1px solid var(--border);
+    background: #141417; aspect-ratio: 16 / 9;
+  }
+  .scene{ position:absolute; inset:0; }
+  .scene[hidden]{ display:none; }
+  .scene svg{ width:100%; height:100%; display:block; }
+  .scene .item{ transition: opacity .25s ease, filter .25s ease; cursor: pointer; }
+  .scene.has-active .item{ opacity: .45; }
+  .scene .item.on{ opacity: 1; filter: drop-shadow(0 0 10px rgba(255,200,44,.55)); }
+  .hotspot{
+    position:absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; padding:0;
+    border-radius: 50%; border: 3px solid #0b0b0c; background: var(--yellow); cursor:pointer;
+    box-shadow: 0 4px 14px rgba(0,0,0,.5); transition: transform .2s ease, background .2s ease;
+  }
+  .hotspot::after{
+    content:""; position:absolute; inset:-9px; border-radius:50%; border: 2px solid var(--yellow); opacity:.0;
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .hotspot::after{ animation: pulse 2s ease-out infinite; }
+    @keyframes pulse{ 0%{ transform: scale(.6); opacity:.9; } 100%{ transform: scale(1.4); opacity:0; } }
+  }
+  .hotspot:hover, .hotspot:focus-visible{ transform: scale(1.15); }
+  .hotspot:focus-visible{ outline: 3px solid var(--blue); outline-offset: 3px; }
+  .hotspot[aria-pressed="true"]{ background: #fff; transform: scale(1.15); }
+  .hotspot .tip{
+    position:absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%);
+    background: var(--bg); color: var(--text); border:1px solid var(--border); border-radius: 8px;
+    font-size: 12.5px; font-weight: 700; padding: 5px 9px; white-space: nowrap; pointer-events:none;
+    opacity: 0; transition: opacity .15s ease;
+  }
+  .hotspot:hover .tip, .hotspot:focus-visible .tip{ opacity: 1; }
+
+  .amb-card{
+    display:flex; flex-direction:column; gap: 12px;
+    background: var(--surface); border:1px solid var(--border); border-top: 3px solid var(--yellow);
+    border-radius: 20px; padding: 24px;
+  }
+  .amb-card .kicker{ font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .amb-card h3{ font-size: clamp(22px, 2.6vw, 28px); }
+  .amb-card p{ margin:0; color: var(--muted); }
+  .amb-card .amb-actions{ display:flex; flex-wrap:wrap; gap:10px; margin-top: auto; padding-top: 6px; }
+  .amb-card .btn{ padding: 12px 16px; font-size: 14.5px; }
+  .btn-wa{ background: #22c55e; color: #05230f; }
+  .amb-chips{ display:flex; flex-wrap:wrap; gap:8px; }
+  .amb-chip{
+    appearance:none; cursor:pointer; font: inherit; font-size: 13px; font-weight: 700;
+    color: var(--muted); background: var(--bg); border:1px solid var(--border); border-radius: 999px; padding: 6px 12px;
+  }
+  .amb-chip:hover{ color: var(--text); }
+  .amb-chip[aria-pressed="true"]{ color: var(--yellow-ink); background: var(--yellow); border-color: var(--yellow); }
+  .amb-note{ font-size: 12.5px; color: var(--muted); margin: 12px 0 0; }
+  @media (prefers-reduced-motion: no-preference){
+    .amb-card.swap{ animation: cardIn .35s ease; }
+    @keyframes cardIn{ from{ opacity:0; transform: translateY(8px); } to{ opacity:1; transform:none; } }
+  }
+
+  /* ---------- Botão flutuante ---------- */
+  .fab{
+    position: fixed; right: 18px; bottom: 18px; z-index: 30;
+    display:inline-flex; align-items:center; gap: 10px;
+    background: #22c55e; color: #05230f; text-decoration:none; font-weight: 800; font-size: 15px;
+    border-radius: 999px; padding: 14px 20px 14px 16px;
+    box-shadow: 0 12px 30px -8px rgba(34,197,94,.55), 0 4px 12px rgba(0,0,0,.4);
+    transform: translateY(120px); opacity: 0; pointer-events: none;
+    transition: transform .3s ease, opacity .3s ease, filter .15s ease;
+  }
+  .fab.show{ transform: none; opacity: 1; pointer-events: auto; }
+  .fab:hover{ filter: brightness(1.08); }
+  .fab svg{ width: 22px; height: 22px; }
+
+  /* ---------- Animação ao rolar ---------- */
+  .anim .reveal{ opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .anim .reveal.in{ opacity: 1; transform: none; }
+
   /* ---------- Atendimento (abas) ---------- */
   .service{ padding: 40px 0 32px; border-top: 1px solid var(--border); }
   .tabs{ display:inline-flex; gap:4px; padding:4px; background: var(--surface); border:1px solid var(--border); border-radius: 14px; margin-bottom: 22px; max-width:100%; }
@@ -355,6 +441,8 @@
   .copy{ color: var(--muted); font-size:12.5px; margin-top:18px; }
 
   @media (max-width: 860px){
+    .amb-grid{ grid-template-columns: 1fr; }
+    .amb{ padding-top: 40px; }
     .sac-grid{ grid-template-columns: 1fr; padding: 22px; }
     .follow-box{ grid-template-columns: 1fr; padding: 24px; gap: 22px; }
     .hero{ padding-top: 44px; }
@@ -371,6 +459,11 @@
     .hours-pill .long{ display:none; }
     .hero-cta .btn{ flex: 1 1 100%; justify-content:center; }
     .tabs{ display:flex; }
+    .hotspot{ width: 26px; height: 26px; margin: -13px 0 0 -13px; }
+    .hotspot .tip{ display:none; }
+    .fab{ right: 14px; bottom: 14px; padding: 14px; }
+    .fab span{ display:none; }
+    .amb-card .btn{ flex: 1 1 100%; justify-content: center; }
     .tab{ flex: 1 1 0; padding: 10px 8px; font-size: 13.5px; }
     .sac-cta .btn{ flex: 1 1 100%; justify-content:center; }
   }
@@ -395,7 +488,10 @@
 
 <div class="topbar">
   <div class="wrap topbar-inner">
-    <div class="logo"><span class="main">ATACADÃO</span> <span class="dos">DOS</span> <span class="main">MÓVEIS</span></div>
+    <a class="logo" href="#" aria-label="Atacadão dos Móveis, voltar ao topo"><span class="main">ATACADÃO</span> <span class="dos">DOS</span> <span class="main">MÓVEIS</span></a>
+    <nav class="topnav" aria-label="Seções">
+      <a href="#ambientes">Ambientes</a><a href="#lojas">Lojas</a><a href="#atendimento">Atendimento</a><a href="#instagram">Instagram</a>
+    </nav>
     <div class="hours-pill"><span class="dot"></span><span id="hoursLabel">Seg a Sex 9h–19h · Sáb 9h–18h · Dom 10h–17h</span></div>
   </div>
 </div>
@@ -435,6 +531,131 @@
       <li><span class="perk-ico" aria-hidden="true">⚒</span><div><b>Montagem</b><span>Equipe própria de montagem em cada loja</span></div></li>
       <li><span class="perk-ico" aria-hidden="true">✆</span><div><b>Atendimento direto</b><span>SAC e contato de cada setor</span></div></li>
     </ul>
+  </div>
+</section>
+
+<section class="amb" id="ambientes">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+    <linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1c22"/><stop offset="1" stop-color="#141417"/></linearGradient>
+    <radialGradient id="gGlow"><stop offset="0" stop-color="#ffc82c" stop-opacity=".22"/><stop offset="1" stop-color="#ffc82c" stop-opacity="0"/></radialGradient>
+  </defs></svg>
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Monte o seu ambiente</span>
+        <h2>Explore os ambientes</h2>
+        <p>Toque nos pontos amarelos para ver o que temos para cada cantinho da casa.</p>
+      </div>
+    </div>
+
+    <div class="tabs amb-tabs" role="tablist" aria-label="Ambientes">
+      <button class="tab" role="tab" id="tab-sala" aria-controls="scene-sala" aria-selected="true">Sala</button>
+      <button class="tab" role="tab" id="tab-quarto" aria-controls="scene-quarto" aria-selected="false" tabindex="-1">Quarto</button>
+      <button class="tab" role="tab" id="tab-cozinha" aria-controls="scene-cozinha" aria-selected="false" tabindex="-1">Cozinha &amp; Jantar</button>
+    </div>
+
+    <div class="amb-grid">
+      <div class="amb-stage">
+        <div class="scene" role="tabpanel" id="scene-sala" aria-labelledby="tab-sala" data-room="sala">
+          <svg viewBox="0 0 800 450" role="img" aria-label="Ilustração de uma sala com sofá, mesa de centro e rack com TV">
+  <rect width="800" height="335" fill="url(#gWall)"/><rect y="335" width="800" height="115" fill="#1c1c21"/>
+  <g stroke="#25252b" stroke-width="2"><line x1="0" y1="372" x2="800" y2="372"/><line x1="0" y1="412" x2="800" y2="412"/></g>
+  <rect y="329" width="800" height="8" fill="#24242a"/>
+  <rect x="40" y="50" width="110" height="160" rx="6" fill="#1a2433" stroke="#2c3646" stroke-width="6"/><line x1="95" y1="50" x2="95" y2="210" stroke="#2c3646" stroke-width="4"/><line x1="40" y1="130" x2="150" y2="130" stroke="#2c3646" stroke-width="4"/>
+  <rect x="280" y="88" width="100" height="70" rx="4" fill="#202027" stroke="#3a3a44" stroke-width="4"/><circle cx="352" cy="108" r="9" fill="#ffc82c"/><polyline points="286,152 315,118 335,138 352,124 374,152" fill="none" stroke="#3b82f6" stroke-width="4" stroke-linejoin="round"/>
+  <g><rect x="45" y="288" width="40" height="44" rx="6" fill="#3b82f6"/><ellipse cx="55" cy="262" rx="12" ry="30" fill="#2f6b4a" transform="rotate(-20 55 262)"/><ellipse cx="75" cy="258" rx="12" ry="32" fill="#3a8a5e" transform="rotate(18 75 258)"/><ellipse cx="65" cy="250" rx="10" ry="34" fill="#2f6b4a"/></g>
+  <ellipse cx="340" cy="398" rx="250" ry="34" fill="#25252c"/>
+  <g class="item" data-item="sofa">
+    <rect x="170" y="318" width="8" height="16" fill="#0f0f12"/><rect x="482" y="318" width="8" height="16" fill="#0f0f12"/>
+    <rect x="160" y="188" width="340" height="88" rx="20" fill="#454552"/>
+    <rect x="150" y="255" width="360" height="68" rx="14" fill="#3c3c48"/>
+    <rect x="180" y="198" width="146" height="58" rx="12" fill="#4d4d5a"/><rect x="334" y="198" width="146" height="58" rx="12" fill="#4d4d5a"/>
+    <rect x="180" y="250" width="146" height="30" rx="9" fill="#555562"/><rect x="334" y="250" width="146" height="30" rx="9" fill="#555562"/>
+    <rect x="135" y="222" width="42" height="100" rx="16" fill="#4a4a58"/><rect x="483" y="222" width="42" height="100" rx="16" fill="#4a4a58"/>
+    <rect x="194" y="212" width="46" height="40" rx="10" fill="#ffc82c" transform="rotate(-8 217 232)"/><rect x="420" y="212" width="46" height="40" rx="10" fill="#3b82f6" transform="rotate(8 443 232)"/>
+  </g>
+  <g class="item" data-item="rack">
+    <rect x="585" y="118" width="180" height="136" rx="6" fill="#2a2420"/>
+    <rect x="600" y="138" width="150" height="88" rx="5" fill="#0c0c0e" stroke="#2c2c31" stroke-width="3"/><polygon points="610,146 650,146 618,218 610,218" fill="#ffffff" opacity=".05"/>
+    <rect x="570" y="256" width="210" height="10" rx="3" fill="#6b5540"/><rect x="575" y="264" width="200" height="60" rx="6" fill="#5b4733"/>
+    <line x1="642" y1="270" x2="642" y2="318" stroke="#46372a" stroke-width="2"/><line x1="708" y1="270" x2="708" y2="318" stroke="#46372a" stroke-width="2"/>
+    <rect x="603" y="290" width="14" height="4" rx="2" fill="#c9a77c"/><rect x="668" y="290" width="14" height="4" rx="2" fill="#c9a77c"/><rect x="733" y="290" width="14" height="4" rx="2" fill="#c9a77c"/>
+    <rect x="585" y="324" width="6" height="10" fill="#2a2018"/><rect x="759" y="324" width="6" height="10" fill="#2a2018"/>
+  </g>
+  <g class="item" data-item="mesa">
+    <rect x="272" y="356" width="6" height="30" fill="#6b5038"/><rect x="382" y="356" width="6" height="30" fill="#6b5038"/>
+    <ellipse cx="330" cy="356" rx="80" ry="14" fill="#7d5f40"/><ellipse cx="330" cy="352" rx="80" ry="12" fill="#9c7a55"/>
+    <rect x="316" y="328" width="14" height="22" rx="4" fill="#3b82f6"/><rect x="342" y="340" width="28" height="7" rx="1" fill="#ffc82c"/>
+  </g>
+</svg>
+        </div>
+        <div class="scene" role="tabpanel" id="scene-quarto" aria-labelledby="tab-quarto" data-room="quarto" hidden>
+          <svg viewBox="0 0 800 450" role="img" aria-label="Ilustração de um quarto com cama, guarda-roupa, cômoda e criado-mudo">
+  <rect width="800" height="335" fill="url(#gWall)"/><rect y="335" width="800" height="115" fill="#1c1c21"/>
+  <g stroke="#25252b" stroke-width="2"><line x1="0" y1="372" x2="800" y2="372"/><line x1="0" y1="412" x2="800" y2="412"/></g>
+  <rect y="329" width="800" height="8" fill="#24242a"/>
+  <circle cx="80" cy="200" r="80" fill="url(#gGlow)"/><circle cx="617" cy="250" r="60" fill="url(#gGlow)"/>
+  <ellipse cx="400" cy="400" rx="240" ry="32" fill="#25252c"/>
+  <g class="item" data-item="comoda">
+    <rect x="25" y="225" width="120" height="105" rx="6" fill="#5b4733"/><rect x="20" y="219" width="130" height="10" rx="3" fill="#6b5540"/>
+    <line x1="32" y1="262" x2="138" y2="262" stroke="#46372a" stroke-width="2"/><line x1="32" y1="296" x2="138" y2="296" stroke="#46372a" stroke-width="2"/>
+    <rect x="76" y="240" width="18" height="4" rx="2" fill="#c9a77c"/><rect x="76" y="276" width="18" height="4" rx="2" fill="#c9a77c"/><rect x="76" y="310" width="18" height="4" rx="2" fill="#c9a77c"/>
+    <rect x="76" y="196" width="6" height="24" fill="#2c2c31"/><polygon points="60,198 98,198 90,176 68,176" fill="#ffc82c"/>
+    <rect x="590" y="272" width="56" height="60" rx="5" fill="#5b4733"/><rect x="586" y="266" width="64" height="9" rx="3" fill="#6b5540"/><line x1="594" y1="300" x2="642" y2="300" stroke="#46372a" stroke-width="2"/><rect x="611" y="284" width="14" height="4" rx="2" fill="#c9a77c"/>
+    <rect x="614" y="246" width="5" height="20" fill="#2c2c31"/><polygon points="602,248 632,248 626,232 608,232" fill="#ffc82c"/>
+  </g>
+  <g class="item" data-item="cama">
+    <rect x="220" y="150" width="360" height="135" rx="16" fill="#454552"/>
+    <g fill="#393945"><circle cx="270" cy="180" r="3.5"/><circle cx="322" cy="180" r="3.5"/><circle cx="374" cy="180" r="3.5"/><circle cx="426" cy="180" r="3.5"/><circle cx="478" cy="180" r="3.5"/><circle cx="530" cy="180" r="3.5"/><circle cx="296" cy="212" r="3.5"/><circle cx="348" cy="212" r="3.5"/><circle cx="400" cy="212" r="3.5"/><circle cx="452" cy="212" r="3.5"/><circle cx="504" cy="212" r="3.5"/></g>
+    <rect x="235" y="330" width="330" height="24" rx="6" fill="#2f2f38"/><rect x="248" y="352" width="8" height="10" fill="#0f0f12"/><rect x="544" y="352" width="8" height="10" fill="#0f0f12"/>
+    <rect x="232" y="266" width="336" height="68" rx="12" fill="#cfc9bb"/>
+    <rect x="262" y="246" width="112" height="36" rx="14" fill="#eeeae0"/><rect x="426" y="246" width="112" height="36" rx="14" fill="#eeeae0"/>
+    <rect x="232" y="292" width="336" height="54" rx="12" fill="#3b82f6"/><rect x="232" y="288" width="336" height="14" rx="7" fill="#6aa5fa"/>
+  </g>
+  <g class="item" data-item="guarda">
+    <rect x="660" y="66" width="125" height="266" rx="6" fill="#5b4733"/><rect x="655" y="60" width="135" height="10" rx="3" fill="#6b5540"/>
+    <rect x="670" y="80" width="44" height="236" rx="3" fill="#2a3443" opacity=".7"/><line x1="722" y1="72" x2="722" y2="326" stroke="#46372a" stroke-width="2"/>
+    <rect x="716" y="186" width="4" height="26" rx="2" fill="#c9a77c"/><rect x="726" y="186" width="4" height="26" rx="2" fill="#c9a77c"/>
+  </g>
+</svg>
+        </div>
+        <div class="scene" role="tabpanel" id="scene-cozinha" aria-labelledby="tab-cozinha" data-room="cozinha" hidden>
+          <svg viewBox="0 0 800 450" role="img" aria-label="Ilustração de uma cozinha com armários e de uma sala de jantar com mesa e cadeiras">
+  <rect width="800" height="335" fill="url(#gWall)"/><rect y="335" width="800" height="115" fill="#1c1c21"/>
+  <g stroke="#25252b" stroke-width="2"><line x1="0" y1="372" x2="800" y2="372"/><line x1="0" y1="412" x2="800" y2="412"/></g>
+  <rect y="329" width="800" height="8" fill="#24242a"/>
+  <line x1="220" y1="0" x2="220" y2="152" stroke="#2c2c31" stroke-width="3"/><circle cx="220" cy="210" r="110" fill="url(#gGlow)"/><polygon points="188,176 252,176 240,150 200,150" fill="#ffc82c"/>
+  <ellipse cx="220" cy="392" rx="190" ry="28" fill="#25252c"/>
+  <g class="item" data-item="cozinha">
+    <rect x="430" y="150" width="340" height="70" fill="#1f2530"/>
+    <g stroke="#2a3240" stroke-width="2"><line x1="430" y1="173" x2="770" y2="173"/><line x1="430" y1="196" x2="770" y2="196"/><line x1="490" y1="150" x2="490" y2="220"/><line x1="560" y1="150" x2="560" y2="220"/><line x1="630" y1="150" x2="630" y2="220"/><line x1="700" y1="150" x2="700" y2="220"/></g>
+    <rect x="430" y="55" width="340" height="95" rx="6" fill="#5b4733"/>
+    <g stroke="#46372a" stroke-width="2"><line x1="515" y1="60" x2="515" y2="146"/><line x1="600" y1="60" x2="600" y2="146"/><line x1="685" y1="60" x2="685" y2="146"/></g>
+    <g fill="#c9a77c"><rect x="500" y="128" width="4" height="14" rx="2"/><rect x="526" y="128" width="4" height="14" rx="2"/><rect x="670" y="128" width="4" height="14" rx="2"/><rect x="696" y="128" width="4" height="14" rx="2"/></g>
+    <rect x="430" y="228" width="340" height="104" rx="6" fill="#5b4733"/><rect x="422" y="218" width="356" height="12" rx="3" fill="#9a958b"/>
+    <g stroke="#46372a" stroke-width="2"><line x1="515" y1="234" x2="515" y2="328"/><line x1="600" y1="234" x2="600" y2="328"/><line x1="685" y1="234" x2="685" y2="328"/></g>
+    <g fill="#c9a77c"><rect x="500" y="244" width="4" height="14" rx="2"/><rect x="526" y="244" width="4" height="14" rx="2"/><rect x="670" y="244" width="4" height="14" rx="2"/><rect x="696" y="244" width="4" height="14" rx="2"/></g>
+    <rect x="612" y="211" width="66" height="8" rx="2" fill="#1a1a1e"/><ellipse cx="630" cy="211" rx="9" ry="2.5" fill="#3b82f6"/><ellipse cx="660" cy="211" rx="9" ry="2.5" fill="#3b82f6"/>
+    <rect x="470" y="196" width="22" height="22" rx="4" fill="#ffc82c"/>
+  </g>
+  <g class="item" data-item="cadeiras">
+    <rect x="118" y="200" width="50" height="78" rx="12" fill="#454552"/><rect x="196" y="200" width="50" height="78" rx="12" fill="#454552"/><rect x="274" y="200" width="50" height="78" rx="12" fill="#454552"/>
+  </g>
+  <g class="item" data-item="mesa">
+    <rect x="110" y="282" width="8" height="52" fill="#6b5038"/><rect x="322" y="282" width="8" height="52" fill="#6b5038"/>
+    <rect x="95" y="268" width="250" height="16" rx="4" fill="#9c7a55"/><rect x="95" y="280" width="250" height="6" rx="2" fill="#7d5f40"/>
+    <ellipse cx="220" cy="265" rx="24" ry="6" fill="#3b82f6"/><circle cx="212" cy="258" r="6" fill="#ffc82c"/><circle cx="226" cy="257" r="6" fill="#f59e0b"/>
+  </g>
+  <g class="item" data-item="cadeiras">
+    <rect x="130" y="306" width="60" height="14" rx="5" fill="#4a4a58"/><rect x="134" y="318" width="5" height="18" fill="#2c2c31"/><rect x="181" y="318" width="5" height="18" fill="#2c2c31"/>
+    <rect x="250" y="306" width="60" height="14" rx="5" fill="#4a4a58"/><rect x="254" y="318" width="5" height="18" fill="#2c2c31"/><rect x="301" y="318" width="5" height="18" fill="#2c2c31"/>
+  </g>
+</svg>
+        </div>
+      </div>
+      <div class="amb-card" id="ambCard" aria-live="polite"></div>
+    </div>
+    <p class="amb-note">Ilustrações. Os modelos, cores e a disponibilidade variam por loja: consulte o Televendas ou venha conhecer pessoalmente.</p>
   </div>
 </section>
 
@@ -520,6 +741,11 @@
   </div>
   <div class="wrap copy">© <span id="year"></span> Atacadão dos Móveis. Todos os direitos reservados.</div>
 </footer>
+
+<a class="fab" id="fab" href="#ambientes" target="_blank" rel="noopener" aria-label="Falar com o Televendas no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11 11 0 0 0 3.2 17L2 22l5.2-1.4A11 11 0 1 0 20.5 3.5Zm-8.4 17a9 9 0 0 1-4.6-1.3l-.3-.2-3 .8.8-3-.2-.3A9 9 0 1 1 12.1 20.5Zm5-6.8c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.5.1-.6l.4-.5c.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.7 1.9-1.3.2-.6.2-1.1.2-1.3 0-.1-.2-.2-.5-.3Z"/></svg>
+  <span>Televendas</span>
+</a>
 
 <script>
 (function(){
@@ -749,12 +975,166 @@
     .then(boot)
     .catch(function(){ boot([]); });
 
+  /* ---------- Ambientes interativos ---------- */
+  // x/y = posição do ponto em % da ilustração. Textos sem preços nem modelos específicos.
+  var AMBIENTES = {
+    sala: { nome: 'Sala de estar', itens: [
+      { id: 'sofa', titulo: 'Sofás e estofados', x: 41, y: 47, texto: 'O coração da sala. Temos sofás e estofados em vários modelos, tamanhos e cores. Venha sentar e escolher o seu na loja.' },
+      { id: 'rack', titulo: 'Racks e painéis', x: 84, y: 62, texto: 'Para deixar a TV no lugar certo e a sala organizada, com opções para vários tamanhos de parede.' },
+      { id: 'mesa', titulo: 'Mesas de centro', x: 41, y: 79, texto: 'O toque final da sala: apoio para o dia a dia e espaço para a decoração.' }
+    ]},
+    quarto: { nome: 'Quarto', itens: [
+      { id: 'cama', titulo: 'Camas e cabeceiras', x: 50, y: 44, texto: 'Para um descanso de verdade: camas e cabeceiras para quartos de casal, solteiro e infantis.' },
+      { id: 'guarda', titulo: 'Guarda-roupas', x: 90, y: 40, texto: 'Espaço para guardar tudo, com modelos para quartos grandes e pequenos.' },
+      { id: 'comoda', titulo: 'Cômodas e criados-mudos', x: 11, y: 56, texto: 'Gavetas extras e apoio ao lado da cama, para deixar o quarto completo.' }
+    ]},
+    cozinha: { nome: 'Cozinha & Jantar', itens: [
+      { id: 'cozinha', titulo: 'Cozinhas e armários', x: 74, y: 22, texto: 'Armários para organizar a cozinha e aproveitar cada espaço da parede.' },
+      { id: 'mesa', titulo: 'Mesas de jantar', x: 37, y: 60, texto: 'Mesas para reunir a família, em tamanhos para cada espaço.' },
+      { id: 'cadeiras', titulo: 'Cadeiras', x: 20, y: 70, texto: 'Conforto na hora das refeições, para combinar com a sua mesa.' }
+    ]}
+  };
+
+  function linkTelevendas(msg){
+    var t = TELEVENDAS.length ? TELEVENDAS[Math.floor(Math.random() * TELEVENDAS.length)] : null;
+    return t ? 'https://wa.me/' + encodeURIComponent(t.whatsapp) + '?text=' + encodeURIComponent(msg) : '#lojas';
+  }
+
+  function setupAmbientes(){
+    var card = document.getElementById('ambCard');
+    var current = { room: 'sala', item: null };
+
+    Object.keys(AMBIENTES).forEach(function(room){
+      var scene = document.getElementById('scene-' + room);
+      AMBIENTES[room].itens.forEach(function(it){
+        var b = document.createElement('button');
+        b.className = 'hotspot';
+        b.type = 'button';
+        b.style.left = it.x + '%';
+        b.style.top = it.y + '%';
+        b.setAttribute('aria-label', it.titulo);
+        b.setAttribute('aria-pressed', 'false');
+        b.dataset.item = it.id;
+        b.innerHTML = '<span class="tip">' + esc(it.titulo) + '</span>';
+        b.addEventListener('click', function(){ pick(room, it.id); });
+        b.addEventListener('mouseenter', function(){ glow(room, it.id); });
+        b.addEventListener('mouseleave', function(){ glow(room, current.item); });
+        scene.appendChild(b);
+      });
+      Array.prototype.forEach.call(scene.querySelectorAll('.item'), function(g){
+        g.addEventListener('click', function(){ pick(room, g.getAttribute('data-item')); });
+      });
+    });
+
+    function glow(room, id){
+      var scene = document.getElementById('scene-' + room);
+      scene.classList.toggle('has-active', !!id);
+      Array.prototype.forEach.call(scene.querySelectorAll('.item'), function(g){
+        g.classList.toggle('on', g.getAttribute('data-item') === id);
+      });
+    }
+
+    function pick(room, id){
+      current.room = room; current.item = id;
+      var amb = AMBIENTES[room];
+      var it = amb.itens.filter(function(i){ return i.id === id; })[0] || amb.itens[0];
+      current.item = it.id;
+      glow(room, it.id);
+      Array.prototype.forEach.call(document.querySelectorAll('#scene-' + room + ' .hotspot'), function(h){
+        h.setAttribute('aria-pressed', h.dataset.item === it.id ? 'true' : 'false');
+      });
+      var msg = 'Olá! Vi no site do Atacadão dos Móveis e quero saber mais sobre ' + it.titulo.toLowerCase() + '.';
+      card.innerHTML =
+        '<span class="kicker">' + esc(amb.nome) + '</span>' +
+        '<h3>' + esc(it.titulo) + '</h3>' +
+        '<p>' + esc(it.texto) + '</p>' +
+        '<div class="amb-chips" role="group" aria-label="Outros itens deste ambiente">' + amb.itens.map(function(i){
+          return '<button type="button" class="amb-chip" data-room="' + room + '" data-item="' + i.id + '" aria-pressed="' + (i.id === it.id) + '">' + esc(i.titulo) + '</button>';
+        }).join('') + '</div>' +
+        '<div class="amb-actions">' +
+          '<a class="btn btn-wa" href="' + linkTelevendas(msg) + '" target="_blank" rel="noopener">' + iconWhatsapp() + 'Pedir orçamento</a>' +
+          '<a class="btn btn-ghost" href="#lojas">Ver na loja</a>' +
+        '</div>';
+      card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap');
+    }
+
+    card.addEventListener('click', function(e){
+      var c = e.target.closest && e.target.closest('.amb-chip');
+      if(c) pick(c.getAttribute('data-room'), c.getAttribute('data-item'));
+    });
+
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.amb-tabs .tab'));
+    function selectRoom(tab, focus){
+      tabs.forEach(function(t){
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if(focus) tab.focus();
+      var room = tab.id.replace('tab-', '');
+      pick(room, AMBIENTES[room].itens[0].id);
+    }
+    tabs.forEach(function(t, i){
+      t.addEventListener('click', function(){ selectRoom(t); });
+      t.addEventListener('keydown', function(e){
+        var n = null;
+        if(e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+        else if(e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+        else if(e.key === 'Home') n = tabs[0];
+        else if(e.key === 'End') n = tabs[tabs.length - 1];
+        if(n){ e.preventDefault(); selectRoom(n, true); }
+      });
+    });
+
+    pick('sala', 'sofa');
+    return function refresh(){ pick(current.room, current.item); };
+  }
+
+  /* ---------- Botão flutuante do Televendas ---------- */
+  function setupFab(){
+    var fab = document.getElementById('fab');
+    if(TELEVENDAS.length) fab.href = linkTelevendas('Olá! Vim pelo site do Atacadão dos Móveis e gostaria de atendimento.');
+    else { fab.removeAttribute('target'); fab.href = '#lojas'; }
+    var hero = document.querySelector('.hero');
+    function onScroll(){ fab.classList.toggle('show', window.scrollY > hero.offsetHeight * 0.6); }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* ---------- Animação ao rolar (só com movimento permitido) ---------- */
+  function setupReveal(){
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce || !('IntersectionObserver' in window)) return;
+    document.documentElement.classList.add('anim');
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    function watch(){
+      Array.prototype.forEach.call(document.querySelectorAll(
+        '.section-head, .amb-grid, .store-card, .sac-grid, .sac-hint, .dept, .follow-box, .perks li'
+      ), function(el, i){
+        if(el.classList.contains('reveal')) return;
+        el.classList.add('reveal');
+        el.style.transitionDelay = (i % 3) * 60 + 'ms';
+        io.observe(el);
+      });
+    }
+    watch();
+    // Conteúdo que chega depois (lojas, setores) também anima.
+    new MutationObserver(watch).observe(document.body, { childList: true, subtree: true });
+    // Na impressão, mostra tudo.
+    window.addEventListener('beforeprint', function(){ document.documentElement.classList.remove('anim'); });
+  }
+
   setupTabs();
+  var refreshAmb = setupAmbientes();
+  setupReveal();
 
   var pTele = fetch('data/televendas.json')
     .then(function(r){ return r.json(); })
     .catch(function(){ return []; })
-    .then(function(t){ TELEVENDAS = t || []; renderQuickList(TELEVENDAS); });
+    .then(function(t){ TELEVENDAS = t || []; renderQuickList(TELEVENDAS); refreshAmb(); setupFab(); });
 
   pTele.then(function(){ return fetch('data/setores.json'); })
     .then(function(r){ return r.json(); })

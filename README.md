@@ -23,6 +23,10 @@ Não precisa mexer no `index.html`. Cada assunto tem o seu arquivo na pasta `dat
 - `nome`, `descricao`, `email`
 - Opcionais: `whatsapp` e `tel` (aparecem como botões). No SAC (`"id": "sac"`), um `whatsapp` também aparece na aba SAC.
 
+### Textos da seção "Explore os ambientes"
+
+Ficam no `index.html`, em `var AMBIENTES = {...}`: cada item tem `titulo`, `texto` e a posição do ponto (`x`, `y` em %).
+
 ### Horário do selo "Aberto/Fechado agora"
 
 Fica no `index.html`, na linha `var HORARIO = {...}` (dia 0 = domingo … 6 = sábado, `[abre, fecha]` em horas, hora de Brasília).
