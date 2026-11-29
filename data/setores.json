@@ -1,0 +1,57 @@
+[
+  {
+    "id": "sac",
+    "nome": "SAC",
+    "descricao": "Reclamações, elogios e casos que os outros setores não conseguiram resolver.",
+    "email": "sac@redeatacadaodosmoveis.com.br"
+  },
+  {
+    "id": "televendas",
+    "nome": "Televendas",
+    "descricao": "Compre por telefone ou WhatsApp: orçamentos, propostas e acompanhamento da sua compra.",
+    "email": "gerenciatelevendas@redeatacadaodosmoveis.com.br",
+    "televendas": true
+  },
+  {
+    "id": "assistencia",
+    "nome": "Assistência",
+    "descricao": "Produto com defeito, garantia, visitas técnicas e reparos. Acompanhamos você até a solução (prazo de até 30 dias).",
+    "email": "assistencia@redeatacadaodosmoveis.com.br"
+  },
+  {
+    "id": "financeiro",
+    "nome": "Financeiro",
+    "descricao": "Pagamentos, segunda via, notas fiscais e notas de devolução.",
+    "email": "financeiro@redeatacadaodosmoveis.com.br"
+  },
+  {
+    "id": "logistica",
+    "nome": "Logística e Entregas",
+    "descricao": "Entrega do seu pedido, fretes e saída de mercadorias.",
+    "email": "logistica@redeatacadaodosmoveis.com.br"
+  },
+  {
+    "id": "marketing",
+    "nome": "Marketing",
+    "descricao": "Redes sociais, anúncios, campanhas e parcerias de divulgação.",
+    "email": "marketing@redeatacadaodosmoveis.com.br"
+  },
+  {
+    "id": "compras",
+    "nome": "Compras",
+    "descricao": "Para fornecedores: negociação, pedidos de reposição e prazos de entrega.",
+    "email": "compras@redeatacadaodosmoveis.com.br"
+  },
+  {
+    "id": "rh",
+    "nome": "RH · Trabalhe conosco",
+    "descricao": "Vagas abertas, envio de currículo e processos seletivos.",
+    "email": "rh@redeatacadaodosmoveis.com.br"
+  },
+  {
+    "id": "gerencia",
+    "nome": "Gerência",
+    "descricao": "Assuntos com a gerência geral da empresa.",
+    "email": "gerencia@redeatacadaodosmoveis.com.br"
+  }
+]

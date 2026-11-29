@@ -29,13 +29,20 @@ projeto peça explicitamente para mudar a identidade visual.
 ## Estrutura de arquivos
 
 - `index.html` — página única (HTML/CSS/JS), sem build step, sem dependências
-  externas além de fontes do Google Fonts. Lê os dados via
-  `fetch('data/lojas.json')`.
-- `data/lojas.json` — conteúdo editável: lojas, setores e contatos. **Este é o
-  arquivo que o dono do negócio deve editar para atualizar informações reais**
-  (endereços, telefones, e-mails, horários). Hoje contém dados de placeholder
-  (3 lojas: original, bento, partenon) que ainda precisam ser substituídos pelos
-  dados reais.
+  externas além de fontes do Google Fonts. Lê os dados via `fetch` dos arquivos
+  em `data/`. Seções: topo (hero + painel Televendas) → Nossas lojas →
+  Atendimento (abas "SAC" e "Setores do Atacadão") → Siga no Instagram → rodapé.
+  O horário do selo "Aberto/Fechado agora" fica em `var HORARIO` (hora de
+  Brasília).
+- `data/lojas.json` — lojas físicas: endereço, e-mail da loja, horário,
+  Instagram (string ou lista). Dados reais: Original (Alvorada) e Partenon
+  (Av. Bento Gonçalves — a antiga "Bento" é a mesma loja, por isso tem os dois
+  Instagrams). Taquara ainda sem endereço/Instagram (`"endereco": ""`).
+- `data/televendas.json` — os 2 números centrais do Televendas (atendem todas as
+  lojas; ambos com WhatsApp).
+- `data/setores.json` — setores centrais da empresa (os setores NÃO são por
+  loja). E-mails vieram da planilha "Contatos por Setor" e as descrições do doc
+  "Estrutura da Empresa" (Claude Artifacts do dono).
 - `CNAME` — contém `www.redeatacadaodosmoveis.com.br`, necessário para o GitHub
   Pages reconhecer o domínio customizado. Não apague nem renomeie este arquivo.
 - `README.md` — instruções rápidas de edição para o dono do negócio (não
@@ -58,10 +65,9 @@ projeto peça explicitamente para mudar a identidade visual.
 
 ## Pendências conhecidas
 
-1. **Dados reais das lojas**: `data/lojas.json` ainda tem dados fictícios
-   claramente marcados com `[confirmar ...]`. Pedir ao dono do negócio os dados
-   reais (endereços, telefones, e-mails, horários) antes de considerar o
-   conteúdo "pronto para produção".
+1. **Dados que faltam**: endereço e Instagram da loja de Taquara; telefone e
+   WhatsApp do SAC (o dono confirmou que existem, mas ainda não passou os
+   números).
 2. Existe também uma versão separada publicada como **Claude Artifact** (fora
    deste repositório) com edição ao vivo via banco de dados embutido — ela NÃO
    está conectada a este site real; foi um protótipo de autoatendimento de

@@ -75,27 +75,97 @@
     box-shadow: 0 0 0 3px rgba(34,197,94,0.2);
   }
 
+  .hours-pill.closed .dot{ background: #ef4444; box-shadow: 0 0 0 3px rgba(239,68,68,0.2); }
+
   /* ---------- Hero ---------- */
   .hero{
-    padding: 56px 0 40px;
+    position: relative; overflow: hidden;
+    padding: 72px 0 0;
     border-bottom: 1px solid var(--border);
   }
+  .hero-bg{
+    position:absolute; inset:0; pointer-events:none;
+    background:
+      radial-gradient(600px 380px at 85% 10%, rgba(255,200,44,0.16), transparent 70%),
+      radial-gradient(520px 360px at 0% 100%, rgba(59,130,246,0.14), transparent 70%),
+      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px) 0 0/48px 48px,
+      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px) 0 0/48px 48px;
+    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+            mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+  }
   .hero-grid{
-    display:grid; gap: 28px;
-    grid-template-columns: 1.1fr 0.9fr;
+    position: relative;
+    display:grid; gap: 40px;
+    grid-template-columns: 1.15fr 0.85fr;
     align-items:center;
   }
-  .badges{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
-  .badge{
-    display:inline-flex; align-items:center; gap:6px;
-    background: var(--surface); border:1px solid var(--border);
-    border-radius: 999px; padding:6px 12px; font-size:13px; font-weight:600; color: var(--text);
+  .eyebrow{
+    display:inline-block; font-size: 12.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--yellow); border-left: 3px solid var(--blue); padding-left: 10px; margin-bottom: 18px;
   }
-  .badge .star{ color: var(--yellow); }
-  .hero h1{ font-size: clamp(32px, 5vw, 52px); }
+  .hero h1{ font-size: clamp(36px, 6vw, 68px); line-height: 1.0; letter-spacing: -0.01em; }
   .hero h1 .hl{ color: var(--yellow); }
-  .hero p.sub{ color: var(--muted); font-size: 17px; margin-top:16px; max-width: 46ch; }
-  .hero-cta{ display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+  .hero h1 .hl-box{
+    display:inline-block; background: var(--yellow); color: var(--yellow-ink);
+    padding: 0 .18em; border-radius: 8px; transform: rotate(-1.5deg); margin-top: .08em;
+  }
+  .hero p.sub{ color: var(--muted); font-size: 18px; margin-top:20px; max-width: 48ch; }
+  .hero-cta{ display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
+  .btn-lg{ padding: 15px 24px; font-size: 16px; }
+  .hero-proof{ list-style:none; margin: 34px 0 0; padding:0; display:flex; flex-wrap:wrap; gap: 28px; }
+  .hero-proof li{ display:flex; flex-direction:column; }
+  .hero-proof b{ font-family: var(--display); font-size: 28px; color: var(--text); line-height:1.1; }
+  .hero-proof span{ font-size: 12.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+
+  .hero-panel{
+    background: linear-gradient(160deg, var(--surface) 0%, var(--surface-2) 100%);
+    border: 1px solid var(--border); border-top: 3px solid var(--yellow);
+    border-radius: 20px; padding: 24px;
+    box-shadow: 0 30px 60px -30px rgba(0,0,0,0.8);
+  }
+  .panel-head{ display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom: 16px; }
+  .panel-head h2{ font-size: 20px; }
+  .panel-tag{ font-size: 11.5px; font-weight: 800; color: var(--yellow); background: rgba(255,200,44,0.1); border:1px solid rgba(255,200,44,0.35); border-radius:999px; padding: 3px 10px; white-space:nowrap; }
+  .quick-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+  .quick-item{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    background: var(--bg); border:1px solid var(--border); border-radius: 14px; padding: 12px 12px 12px 16px;
+  }
+  .quick-item .q-name{ font-weight: 800; font-size: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .quick-item .q-city{ font-size: 12.5px; color: var(--muted); }
+  .q-wa{
+    display:inline-flex; align-items:center; gap:8px; flex: 0 0 auto;
+    background: #22c55e; color: #05230f; font-weight: 800; font-size: 13.5px;
+    border-radius: 10px; padding: 10px 14px; text-decoration:none;
+    transition: filter .15s ease, transform .15s ease;
+  }
+  .q-wa:hover{ filter: brightness(1.1); transform: translateY(-1px); }
+  .q-wa svg, .q-tel svg{ width:16px; height:16px; }
+  .q-actions{ display:flex; gap:8px; flex: 0 0 auto; }
+  .q-tel{
+    display:inline-flex; align-items:center; gap:8px;
+    background: var(--yellow); color: var(--yellow-ink); font-weight: 800; font-size: 13.5px;
+    border-radius: 10px; padding: 10px 14px; text-decoration:none;
+    transition: filter .15s ease, transform .15s ease;
+  }
+  .q-tel:hover{ filter: brightness(1.08); transform: translateY(-1px); }
+  .panel-foot{ font-size: 13px; color: var(--muted); margin: 16px 0 0; }
+  .panel-foot a{ color: var(--yellow); }
+
+  .perks{
+    position: relative; list-style:none; padding:0; margin: 64px 0 0;
+    display:grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--border);
+  }
+  .perks li{ display:flex; gap:12px; align-items:flex-start; padding: 24px 20px 28px 0; }
+  .perks li + li{ padding-left: 20px; border-left: 1px solid var(--border); }
+  .perk-ico{
+    flex: 0 0 36px; width:36px; height:36px; border-radius: 10px;
+    display:flex; align-items:center; justify-content:center;
+    background: rgba(255,200,44,0.12); color: var(--yellow); font-weight: 800; font-size: 16px;
+  }
+  .perks b{ display:block; font-size: 14.5px; }
+  .perks li > div span{ display:block; font-size: 13px; line-height:1.45; color: var(--muted); margin-top:2px; }
   .btn{
     display:inline-flex; align-items:center; gap:8px;
     border-radius: 12px; padding: 13px 20px; font-weight:700; font-size:15px;
@@ -103,6 +173,7 @@
     transition: transform .15s ease, filter .15s ease;
   }
   .btn:hover{ filter: brightness(1.08); transform: translateY(-1px); }
+  .btn svg{ width:18px; height:18px; flex: 0 0 18px; }
   .btn-primary{ background: var(--yellow); color: var(--yellow-ink); }
   .btn-ghost{ background: var(--surface); color: var(--text); border-color: var(--border); }
   .hero-card{
@@ -133,7 +204,7 @@
   .filters input{ flex: 1 1 220px; }
   .filters input:focus, .filters select:focus{ outline: 2px solid var(--yellow); outline-offset: 1px; }
 
-  .store-grid{ display:grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  .store-grid{ display:grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
   .store-card{
     background: var(--surface); border:1px solid var(--border); border-radius: var(--radius);
     overflow:hidden; display:flex; flex-direction:column;
@@ -143,7 +214,7 @@
   .store-name{ font-family: var(--display); font-size: 19px; }
   .store-city{ font-size:12px; color: var(--yellow-ink); background: var(--yellow); border-radius:999px; padding:3px 10px; font-weight:800; white-space:nowrap; }
   .store-addr{ color: var(--muted); font-size: 13.5px; margin-top:10px; display:flex; gap:8px; align-items:flex-start; }
-  .store-hours{ color: var(--muted); font-size: 13.5px; margin-top:6px; display:flex; gap:8px; align-items:center; }
+  .store-hours{ color: var(--muted); font-size: 13.5px; margin-top:6px; display:flex; gap:8px; align-items:flex-start; }
   .icon{ width:16px; height:16px; flex: 0 0 16px; margin-top:2px; opacity:.85; }
   .store-actions{ padding: 14px 20px; display:flex; gap:10px; flex-wrap:wrap; }
   .link-btn{
@@ -174,6 +245,100 @@
     border-radius: 12px; padding: 14px 16px; font-size: 13px; color: #ffe39a;
   }
 
+  /* ---------- Atendimento (abas) ---------- */
+  .service{ padding: 40px 0 32px; border-top: 1px solid var(--border); }
+  .tabs{ display:inline-flex; gap:4px; padding:4px; background: var(--surface); border:1px solid var(--border); border-radius: 14px; margin-bottom: 22px; max-width:100%; }
+  .tab{
+    appearance:none; border:0; background:transparent; color: var(--muted);
+    font-weight: 800; font-size: 14.5px; padding: 10px 18px; border-radius: 10px; cursor:pointer; white-space: nowrap;
+  }
+  .tab:hover{ color: var(--text); }
+  .tab[aria-selected="true"]{ background: var(--yellow); color: var(--yellow-ink); }
+  .tab:focus-visible{ outline: 2px solid var(--blue); outline-offset: 2px; }
+  .tab-panel[hidden]{ display:none; }
+
+  .sac-grid{
+    display:grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items:start;
+    background: var(--surface); border:1px solid var(--border); border-top: 3px solid var(--yellow);
+    border-radius: 20px; padding: 28px;
+  }
+  .sac-main h3{ font-size: clamp(22px, 3vw, 30px); }
+  .sac-main p{ color: var(--muted); margin: 12px 0 0; max-width: 52ch; }
+  .sac-cta{ display:flex; flex-wrap:wrap; gap:10px; margin-top: 22px; }
+  .sac-mail{ font-size: 13.5px; color: var(--muted); margin-top: 12px; }
+  .sac-mail a{ color: var(--text); font-weight: 700; }
+  .sac-steps{ list-style:none; margin:0; padding:0; counter-reset: passo; display:flex; flex-direction:column; gap:12px; }
+  .sac-steps li{
+    counter-increment: passo; position:relative; padding: 14px 14px 14px 56px;
+    background: var(--bg); border:1px solid var(--border); border-radius: 14px;
+  }
+  .sac-steps li::before{
+    content: counter(passo); position:absolute; left:14px; top:14px;
+    width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    background: rgba(59,130,246,0.15); color: #93c5fd; font-weight: 800; font-size: 13px;
+  }
+  .sac-steps b{ display:block; font-size: 14.5px; }
+  .sac-steps span{ display:block; font-size: 13px; color: var(--muted); margin-top:2px; }
+  .sac-hint{
+    margin-top: 14px; font-size: 14px; color: var(--muted);
+    background: rgba(59,130,246,0.08); border:1px solid rgba(59,130,246,0.3); border-radius: 12px; padding: 12px 16px;
+  }
+  .sac-hint b{ color: var(--text); }
+  .sac-hint a{ color: #93c5fd; font-weight: 700; }
+
+  .dept-grid{ display:grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+  .dept{
+    display:flex; flex-direction:column; gap: 8px;
+    background: var(--surface); border:1px solid var(--border); border-radius: 16px; padding: 18px;
+  }
+  .dept.highlight{ border-color: rgba(255,200,44,0.5); }
+  .dept h3{ font-family: var(--body); font-weight: 800; font-size: 16px; }
+  .dept p{ margin:0; font-size: 13.5px; color: var(--muted); flex: 1 1 auto; }
+  .dept-actions{ display:flex; flex-wrap:wrap; gap:8px; margin-top: 6px; }
+  .dept-mail{
+    display:inline-flex; align-items:center; gap:8px; max-width:100%;
+    font-size: 12.5px; font-weight: 700; text-decoration:none; color: var(--text);
+    background: var(--surface-2); border:1px solid var(--border); border-radius: 9px; padding: 8px 12px;
+  }
+  .dept-mail span{ overflow-wrap: anywhere; }
+  .dept-mail:hover{ border-color: var(--blue); }
+  .dept-mail svg, .dept-actions .q-wa svg, .dept-actions .q-tel svg{ width:16px; height:16px; flex: 0 0 16px; }
+  .dept-actions .q-wa, .dept-actions .q-tel{ padding: 8px 12px; font-size: 13px; }
+  .store-hours a{ color: var(--text); text-decoration: none; word-break: break-all; }
+  .store-hours a:hover{ color: var(--yellow); }
+
+  /* ---------- Instagram CTA ---------- */
+  .follow{ padding: 24px 0 8px; }
+  .follow-box{
+    position: relative; overflow: hidden;
+    display:grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items:center;
+    background: linear-gradient(135deg, rgba(255,200,44,0.12), rgba(59,130,246,0.10)), var(--surface);
+    border: 1px solid var(--border); border-radius: 24px; padding: 36px;
+  }
+  .follow-copy h2{ font-size: clamp(26px, 3.6vw, 38px); }
+  .follow-copy h2 .hl{ color: var(--yellow); }
+  .follow-copy p{ color: var(--muted); margin: 12px 0 0; max-width: 42ch; }
+  .follow-list{ display:flex; flex-direction:column; gap:10px; }
+  .follow-card{
+    display:flex; align-items:center; gap:14px; text-decoration:none;
+    background: var(--bg); border:1px solid var(--border); border-radius: 14px; padding: 12px 12px 12px 14px;
+    transition: border-color .15s ease, transform .15s ease;
+  }
+  .follow-card:hover{ border-color: #e1306c; transform: translateY(-1px); }
+  .follow-ico{
+    flex: 0 0 40px; width:40px; height:40px; border-radius: 12px; color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    background: linear-gradient(45deg, #f9ce34, #ee2a7b 50%, #6228d7);
+  }
+  .follow-ico svg{ width:20px; height:20px; }
+  .follow-txt{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; }
+  .follow-txt b{ font-size: 15px; }
+  .follow-txt span{ font-size: 13px; color: var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .follow-btn{
+    flex: 0 0 auto; background: var(--text); color: var(--bg); font-weight: 800; font-size: 13px;
+    border-radius: 999px; padding: 8px 16px;
+  }
+
   footer{ border-top: 1px solid var(--border); margin-top: 48px; padding: 32px 0 40px; }
   .footer-inner{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; align-items:center; }
   .footer-inner .logo{ font-size:16px; }
@@ -183,10 +348,46 @@
     display:flex; align-items:center; justify-content:center; text-decoration:none;
   }
   .social-row a:hover{ border-color: var(--yellow); }
+  .social-row{ flex-wrap: wrap; }
+  .social-row a{ width:auto; height:auto; border-radius: 999px; padding: 8px 14px 8px 12px; gap: 8px; font-size: 13px; font-weight: 700; }
+  .social-row a svg, .link-btn svg{ width:16px; height:16px; }
+  .link-btn.ig:hover{ border-color: #e1306c; }
   .copy{ color: var(--muted); font-size:12.5px; margin-top:18px; }
 
   @media (max-width: 860px){
-    .hero-grid{ grid-template-columns: 1fr; }
+    .sac-grid{ grid-template-columns: 1fr; padding: 22px; }
+    .follow-box{ grid-template-columns: 1fr; padding: 24px; gap: 22px; }
+    .hero{ padding-top: 44px; }
+    .hero-grid{ grid-template-columns: 1fr; gap: 32px; }
+    .perks{ grid-template-columns: 1fr 1fr; margin-top: 40px; }
+    .perks li, .perks li + li{ padding: 18px 12px 18px 0; border-left: none; }
+    .perks li:nth-child(even){ padding-left: 12px; border-left: 1px solid var(--border); }
+    .perks li:nth-child(n+3){ border-top: 1px solid var(--border); }
+  }
+  @media (max-width: 560px){
+    .perks{ grid-template-columns: 1fr; }
+    .perks li, .perks li + li, .perks li:nth-child(even){ padding: 14px 0; border-left: none; border-top: 1px solid var(--border); }
+    .perks li:first-child{ border-top: none; }
+    .hours-pill .long{ display:none; }
+    .hero-cta .btn{ flex: 1 1 100%; justify-content:center; }
+    .tabs{ display:flex; }
+    .tab{ flex: 1 1 0; padding: 10px 8px; font-size: 13.5px; }
+    .sac-cta .btn{ flex: 1 1 100%; justify-content:center; }
+  }
+  @media (max-width: 340px){
+    body .topbar .logo{ font-size: 12.5px; }
+  }
+  @media (max-width: 420px){
+    .hero-proof{ gap: 18px; }
+    .hero-proof b{ font-size: 22px; }
+    .quick-item{ flex-wrap: wrap; }
+    .q-actions{ width: 100%; }
+    .q-actions a{ flex: 1 1 0; justify-content: center; }
+    .hours-pill{ font-size: 12px; padding: 6px 10px; gap:6px; }
+    .topbar-inner{ gap: 10px; padding: 12px 16px; }
+    .topbar .logo{ font-size: 14px; }
+    .hours-pill .dot + span{ font-size: 11.5px; }
+    .wrap{ padding: 0 16px; }
   }
 </style>
 </head>
@@ -195,33 +396,45 @@
 <div class="topbar">
   <div class="wrap topbar-inner">
     <div class="logo"><span class="main">ATACADÃO</span> <span class="dos">DOS</span> <span class="main">MÓVEIS</span></div>
-    <div class="hours-pill"><span class="dot"></span><span id="hoursLabel">Aberto agora · 9h às 19h</span></div>
+    <div class="hours-pill"><span class="dot"></span><span id="hoursLabel">Seg a Sex 9h–19h · Sáb 9h–18h · Dom 10h–17h</span></div>
   </div>
 </div>
 
 <section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-grid">
-    <div>
-      <div class="badges">
-        <span class="badge"><span class="star">★</span> A maior variedade de móveis e estofados</span>
-        <span class="badge"><span class="star">★</span> O melhor preço do mercado</span>
-      </div>
-      <h1>Encontre a loja <span class="hl">Atacadão dos Móveis</span> mais perto de você</h1>
-      <p class="sub">Endereços, horários e contato direto de cada loja e setor — Vendas, Montagem, Financeiro e SAC — num único lugar.</p>
+    <div class="hero-copy">
+      <span class="eyebrow">Móveis e estofados · atacado e varejo</span>
+      <h1>Móveis para <span class="hl">a casa inteira</span> pelo <span class="hl-box">menor preço</span></h1>
+      <p class="sub">A maior variedade de móveis e estofados, com montagem e atendimento direto em cada loja. Escolha a sua e fale com a equipe agora.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="#lojas">Ver lojas e contatos</a>
-        <a class="btn btn-ghost" href="https://www.instagram.com/atacadaodosmoveis_original/" target="_blank" rel="noopener">Seguir no Instagram</a>
+        <a class="btn btn-primary btn-lg" href="#lojas">Encontrar minha loja <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost btn-lg" href="#instagram">Siga no Instagram</a>
       </div>
+      <ul class="hero-proof">
+        <li><b id="statLojas">3</b><span>lojas físicas</span></li>
+        <li><b>37,7mil</b><span>seguidores</span></li>
+        <li><b id="statSetores">9</b><span>setores de atendimento</span></li>
+      </ul>
     </div>
-    <div class="hero-card">
-      <div class="hero-stat-row">
-        <div class="hero-stat"><b id="statLojas">3</b><span>Lojas</span></div>
-        <div class="hero-stat"><b id="statSetores">12</b><span>Setores</span></div>
-        <div class="hero-stat"><b>37,7mil</b><span>Seguidores</span></div>
+
+    <aside class="hero-panel" aria-labelledby="quickTitle">
+      <div class="panel-head">
+        <h2 id="quickTitle">Televendas</h2>
+        <span class="panel-tag">Atende todas as lojas</span>
       </div>
-      <hr>
-      <p class="note">Horários e contatos são mantidos pela própria equipe do Atacadão dos Móveis e podem ser atualizados a qualquer momento.</p>
-    </div>
+      <ul class="quick-list" id="quickList"></ul>
+      <p class="panel-foot">Compre sem sair de casa. SAC, Assistência, Financeiro e os outros setores estão em <a href="#atendimento">Atendimento</a>.</p>
+    </aside>
+  </div>
+
+  <div class="wrap">
+    <ul class="perks">
+      <li><span class="perk-ico" aria-hidden="true">★</span><div><b>Maior variedade</b><span>Móveis e estofados para todos os ambientes</span></div></li>
+      <li><span class="perk-ico" aria-hidden="true">$</span><div><b>Preço de atacado</b><span>O melhor preço do mercado, também no varejo</span></div></li>
+      <li><span class="perk-ico" aria-hidden="true">⚒</span><div><b>Montagem</b><span>Equipe própria de montagem em cada loja</span></div></li>
+      <li><span class="perk-ico" aria-hidden="true">✆</span><div><b>Atendimento direto</b><span>SAC e contato de cada setor</span></div></li>
+    </ul>
   </div>
 </section>
 
@@ -230,7 +443,7 @@
     <div class="section-head">
       <div>
         <h2>Nossas lojas</h2>
-        <p>Toque num setor para ver os contatos de WhatsApp, e-mail e telefone.</p>
+        <p>Endereço, horário, mapa e contato de cada loja.</p>
       </div>
     </div>
 
@@ -243,7 +456,59 @@
 
     <div class="store-grid" id="storeGrid"></div>
     <div class="placeholder-note" id="placeholderNote">
-      Os endereços, telefones e horários abaixo ainda são dados de exemplo. Para atualizar, edite o arquivo <code>data/lojas.json</code> deste repositório (ou peça para o Claude atualizar).
+      Os contatos dos setores (WhatsApp, e-mail e telefone) acima ainda são dados de exemplo e estão sendo atualizados. Para atualizar, edite o arquivo <code>data/lojas.json</code> deste repositório (ou peça para o Claude atualizar).
+    </div>
+  </div>
+</section>
+
+<section class="service" id="atendimento">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>Atendimento</h2>
+        <p>Fale direto com o SAC ou com o setor certo para o seu assunto.</p>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Atendimento">
+      <button class="tab" role="tab" id="tab-sac" aria-controls="panel-sac" aria-selected="true">SAC</button>
+      <button class="tab" role="tab" id="tab-setores" aria-controls="panel-setores" aria-selected="false" tabindex="-1">Setores do Atacadão</button>
+    </div>
+
+    <div class="tab-panel" role="tabpanel" id="panel-sac" aria-labelledby="tab-sac">
+      <div class="sac-grid">
+        <div class="sac-main">
+          <span class="eyebrow">Serviço de Atendimento ao Cliente</span>
+          <h3>Teve algum problema? O SAC resolve com você.</h3>
+          <p>O SAC cuida de reclamações, elogios e de qualquer caso que não foi resolvido no primeiro atendimento. A gente entende o que aconteceu e aciona o setor responsável até chegar na solução.</p>
+          <div class="sac-cta" id="sacCta"></div>
+        </div>
+        <ol class="sac-steps" aria-label="Como funciona">
+          <li><b>Você fala com o SAC</b><span>Conte o que aconteceu, com o número do pedido ou da nota, se tiver.</span></li>
+          <li><b>O SAC aciona o setor certo</b><span>Assistência, Logística, Financeiro ou a sua loja, conforme o caso.</span></li>
+          <li><b>Acompanhamento até a solução</b><span>Se o setor não resolver, o caso sobe para a Gerência Geral.</span></li>
+        </ol>
+      </div>
+      <div class="sac-hint">
+        <b>Produto com defeito?</b> Fale com a <a href="#atendimento" data-goto="setores">Assistência</a>: garantia, visita técnica e reparos, com prazo de até 30 dias para resolver.
+      </div>
+    </div>
+
+    <div class="tab-panel" role="tabpanel" id="panel-setores" aria-labelledby="tab-setores" hidden>
+      <div class="dept-grid" id="deptGrid"></div>
+    </div>
+  </div>
+</section>
+
+<section class="follow" id="instagram">
+  <div class="wrap">
+    <div class="follow-box">
+      <div class="follow-copy">
+        <span class="eyebrow">Redes sociais</span>
+        <h2>Siga a gente no <span class="hl">Instagram</span></h2>
+        <p>Novidades, ofertas e lançamentos de cada loja em primeira mão. Escolha a sua loja e siga agora.</p>
+      </div>
+      <div class="follow-list" id="followList"></div>
     </div>
   </div>
 </section>
@@ -251,11 +516,7 @@
 <footer>
   <div class="wrap footer-inner">
     <div class="logo"><span class="main">ATACADÃO</span> <span class="dos">DOS</span> <span class="main">MÓVEIS</span></div>
-    <div class="social-row">
-      <a href="https://www.instagram.com/atacadaodosmoveis_original/" target="_blank" rel="noopener" aria-label="Instagram Original">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
-      </a>
-    </div>
+    <div class="social-row" id="socialRow"></div>
   </div>
   <div class="wrap copy">© <span id="year"></span> Atacadão dos Móveis. Todos os direitos reservados.</div>
 </footer>
@@ -273,6 +534,9 @@
   function iconWhatsapp(){
     return '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11 11 0 0 0 3.2 17L2 22l5.2-1.4A11 11 0 1 0 20.5 3.5Zm-8.4 17a9 9 0 0 1-4.6-1.3l-.3-.2-3 .8.8-3-.2-.3A9 9 0 1 1 12.1 20.5Zm5-6.8c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.5.1-.6l.4-.5c.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.7 1.9-1.3.2-.6.2-1.1.2-1.3 0-.1-.2-.2-.5-.3Z"/></svg>';
   }
+  function iconInsta(){
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>';
+  }
   function iconMail(){
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
   }
@@ -286,6 +550,15 @@
     return '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>';
   }
 
+  // "instagram" pode ser um perfil ("perfil") ou uma lista (["perfil1", "perfil2"]).
+  function igs(l){ return !l.instagram ? [] : (Array.isArray(l.instagram) ? l.instagram : [l.instagram]); }
+  function igLabel(h){ var n = h.replace(/^atacadaodosmoveis_/, ''); return n.charAt(0).toUpperCase() + n.slice(1); }
+  function todosIgs(){ var out = []; LOJAS.forEach(function(l){ igs(l).forEach(function(h){ if(out.indexOf(h) === -1) out.push(h); }); }); return out; }
+
+  function temEndereco(l){ return !!l.endereco && l.endereco.indexOf('[confirmar') === -1; }
+
+  function lugar(l){ return l.bairro ? l.bairro + ' · ' + l.cidade : l.cidade; }
+
   function renderStores(list){
     var grid = document.getElementById('storeGrid');
     if(!list.length){
@@ -293,29 +566,18 @@
       return;
     }
     grid.innerHTML = list.map(function(loja){
-      var mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(loja.nome + ' ' + loja.endereco);
-      var sectorsHtml = loja.setores.map(function(s){
-        var wa = 'https://wa.me/' + s.whatsapp;
-        return '<div class="sector">' +
-          '<div class="sector-head"><h4>' + esc(s.nome) + '</h4></div>' +
-          '<div class="sector-contacts">' +
-            '<a class="contact-btn whatsapp" href="' + wa + '" target="_blank" rel="noopener" title="WhatsApp ' + esc(s.nome) + '">' + iconWhatsapp() + '</a>' +
-            '<a class="contact-btn email" href="mailto:' + esc(s.email) + '" title="E-mail ' + esc(s.nome) + '">' + iconMail() + '</a>' +
-            '<a class="contact-btn phone" href="tel:' + esc(s.tel) + '" title="Telefone ' + esc(s.nome) + '">' + iconPhone() + '</a>' +
-          '</div>' +
-        '</div>';
-      }).join('');
-
+      var mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(temEndereco(loja) ? loja.endereco : 'Atacadão dos Móveis ' + loja.cidade + ' RS');
       return '<div class="store-card" data-city="' + esc(loja.cidade) + '">' +
         '<div class="store-top">' +
-          '<div class="store-name-row"><div class="store-name">' + esc(loja.nome) + '</div><span class="store-city">' + esc(loja.cidade) + '</span></div>' +
-          '<div class="store-addr">' + iconPin() + '<span>' + esc(loja.endereco) + '</span></div>' +
-          '<div class="store-hours">' + iconClock() + '<span>' + esc(loja.horario) + '</span></div>' +
+          '<div class="store-name-row"><div class="store-name">' + esc(loja.nome) + '</div><span class="store-city">' + esc(lugar(loja)) + '</span></div>' +
+          '<div class="store-addr">' + iconPin() + '<span>' + (temEndereco(loja) ? esc(loja.endereco) : 'Endereço em breve. Fale com a loja pelo e-mail abaixo.') + '</span></div>' +
+          (loja.horario ? '<div class="store-hours">' + iconClock() + '<span>' + [].concat(loja.horario).map(esc).join('<br>') + '</span></div>' : '') +
+          (loja.email ? '<div class="store-hours">' + iconMail().replace('<svg ', '<svg class="icon" ') + '<a href="mailto:' + esc(loja.email) + '">' + esc(loja.email) + '</a></div>' : '') +
         '</div>' +
         '<div class="store-actions">' +
           '<a class="link-btn" href="' + mapsUrl + '" target="_blank" rel="noopener">Ver no mapa</a>' +
+          igs(loja).map(function(h){ return '<a class="link-btn ig" href="https://www.instagram.com/' + encodeURIComponent(h) + '/" target="_blank" rel="noopener">' + iconInsta() + '@' + esc(h) + '</a>'; }).join('') +
         '</div>' +
-        '<div class="sectors">' + sectorsHtml + '</div>' +
       '</div>';
     }).join('');
   }
@@ -335,23 +597,134 @@
     var q = (document.getElementById('search').value || '').toLowerCase();
     var city = document.getElementById('cityFilter').value;
     var filtered = LOJAS.filter(function(l){
-      var matchesQ = !q || (l.nome + ' ' + l.cidade + ' ' + l.endereco).toLowerCase().indexOf(q) !== -1;
+      var matchesQ = !q || (l.nome + ' ' + l.cidade + ' ' + (l.bairro || '') + ' ' + l.endereco).toLowerCase().indexOf(q) !== -1;
       var matchesCity = !city || l.cidade === city;
       return matchesQ && matchesCity;
     });
     renderStores(filtered);
   }
 
+  // Horário de funcionamento (igual nas lojas). Dia: 0 = domingo ... 6 = sábado. [abre, fecha] em horas.
+  var HORARIO = { 0: [10, 17], 1: [9, 19], 2: [9, 19], 3: [9, 19], 4: [9, 19], 5: [9, 19], 6: [9, 18] };
+  var DIAS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+
+  function agoraBrasilia(){
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+      var get = function(t){ return (parts.filter(function(p){ return p.type === t; })[0] || {}).value; };
+      var day = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(get('weekday'));
+      return { day: day, h: parseInt(get('hour'), 10) + parseInt(get('minute'), 10) / 60 };
+    } catch(e){
+      var d = new Date(); return { day: d.getDay(), h: d.getHours() + d.getMinutes() / 60 };
+    }
+  }
+
   function updateHoursBadge(){
-    var now = new Date();
-    var h = now.getHours();
-    var open = h >= 9 && h < 19;
-    document.getElementById('hoursLabel').textContent = open ? 'Aberto agora · 9h às 19h' : 'Fechado agora · abre às 9h';
+    var n = agoraBrasilia(), hoje = HORARIO[n.day];
+    var open = hoje && n.h >= hoje[0] && n.h < hoje[1];
+    var detail;
+    if(open) detail = 'até ' + hoje[1] + 'h';
+    else if(hoje && n.h < hoje[0]) detail = 'abre às ' + hoje[0] + 'h';
+    else { var amanha = (n.day + 1) % 7; detail = 'abre ' + DIAS[amanha] + ' às ' + HORARIO[amanha][0] + 'h'; }
+    document.getElementById('hoursLabel').innerHTML = (open ? 'Aberto agora' : 'Fechado agora') + '<span class="long"> · ' + detail + '</span>';
+    document.querySelector('.hours-pill').classList.toggle('closed', !open);
   }
 
   function updateStats(){
     document.getElementById('statLojas').textContent = LOJAS.length;
-    document.getElementById('statSetores').textContent = LOJAS.reduce(function(acc,l){ return acc + (l.setores ? l.setores.length : 0); }, 0);
+  }
+
+  function renderSocial(){
+    document.getElementById('socialRow').innerHTML = todosIgs().map(function(h){
+      return '<a href="https://www.instagram.com/' + encodeURIComponent(h) + '/" target="_blank" rel="noopener" title="Instagram @' + esc(h) + '" aria-label="Instagram ' + esc(igLabel(h)) + '">' + iconInsta() + '<span>' + esc(igLabel(h)) + '</span></a>';
+    }).join('');
+  }
+
+  function renderFollow(){
+    document.getElementById('followList').innerHTML = todosIgs().map(function(h){
+      return '<a class="follow-card" href="https://www.instagram.com/' + encodeURIComponent(h) + '/" target="_blank" rel="noopener">' +
+        '<span class="follow-ico">' + iconInsta() + '</span>' +
+        '<span class="follow-txt"><b>' + esc(igLabel(h)) + '</b><span>@' + esc(h) + '</span></span>' +
+        '<span class="follow-btn">Seguir</span></a>';
+    }).join('');
+  }
+
+  var TELEVENDAS = [];
+
+  function mailBtn(email, label){
+    return '<a class="dept-mail" href="mailto:' + esc(email) + '" title="' + esc(label || email) + '">' + iconMail() + '<span>' + esc(email) + '</span></a>';
+  }
+
+  function renderSetores(setores){
+    var sac = setores.filter(function(s){ return s.id === 'sac'; })[0];
+    var stat = document.getElementById('statSetores');
+    if(stat && setores.length) stat.textContent = setores.length;
+
+    document.getElementById('sacCta').innerHTML = sac && sac.email
+      ? '<a class="btn btn-primary btn-lg" href="mailto:' + esc(sac.email) + '?subject=' + encodeURIComponent('Atendimento SAC') + '">' + iconMail() + 'Enviar e-mail ao SAC</a>' +
+        (sac.whatsapp ? '<a class="btn btn-ghost btn-lg" href="https://wa.me/' + encodeURIComponent(sac.whatsapp) + '" target="_blank" rel="noopener">' + iconWhatsapp() + 'WhatsApp do SAC</a>' : '') +
+        '<div class="sac-mail" style="flex-basis:100%">ou escreva para <a href="mailto:' + esc(sac.email) + '">' + esc(sac.email) + '</a></div>'
+      : '<div class="sac-mail">Contato do SAC em breve.</div>';
+
+    document.getElementById('deptGrid').innerHTML = setores.map(function(s){
+      var extra = '';
+      if(s.whatsapp) extra += '<a class="q-wa" href="https://wa.me/' + encodeURIComponent(s.whatsapp) + '" target="_blank" rel="noopener">' + iconWhatsapp() + 'WhatsApp</a>';
+      if(s.tel) extra += '<a class="q-tel" href="tel:' + esc(s.tel) + '">' + iconPhone() + 'Ligar</a>';
+      if(s.televendas && TELEVENDAS[0]) extra += '<a class="q-wa" href="https://wa.me/' + encodeURIComponent(TELEVENDAS[0].whatsapp) + '" target="_blank" rel="noopener">' + iconWhatsapp() + 'WhatsApp</a>' +
+        '<a class="q-tel" href="tel:' + esc(TELEVENDAS[0].tel) + '">' + iconPhone() + 'Ligar</a>';
+      return '<article class="dept' + (s.id === 'sac' || s.televendas ? ' highlight' : '') + '" id="setor-' + esc(s.id) + '">' +
+        '<h3>' + esc(s.nome) + '</h3>' +
+        '<p>' + esc(s.descricao || '') + '</p>' +
+        '<div class="dept-actions">' + (s.email ? mailBtn(s.email, 'E-mail ' + s.nome) : '') + extra + '</div>' +
+      '</article>';
+    }).join('');
+  }
+
+  function setupTabs(){
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs .tab'));
+    function select(tab, focus){
+      tabs.forEach(function(t){
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if(focus) tab.focus();
+    }
+    tabs.forEach(function(t, i){
+      t.addEventListener('click', function(){ select(t); });
+      t.addEventListener('keydown', function(e){
+        var k = e.key, n = null;
+        if(k === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+        else if(k === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+        else if(k === 'Home') n = tabs[0];
+        else if(k === 'End') n = tabs[tabs.length - 1];
+        if(n){ e.preventDefault(); select(n, true); }
+      });
+    });
+    function fromHash(){
+      var h = location.hash.replace('#', '');
+      if(h === 'sac') select(document.getElementById('tab-sac'));
+      if(h === 'setores' || h.indexOf('setor-') === 0) select(document.getElementById('tab-setores'));
+    }
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
+    document.addEventListener('click', function(e){
+      var a = e.target.closest && e.target.closest('[data-goto]');
+      if(a){ select(document.getElementById('tab-' + a.getAttribute('data-goto'))); }
+    });
+  }
+
+  function renderQuickList(linhas){
+    var ul = document.getElementById('quickList');
+    var items = (linhas || []).map(function(t){
+      return '<li class="quick-item"><div><div class="q-name">' + esc(t.exibir || t.tel) + '</div><div class="q-city">' + esc(t.nome) + '</div></div>' +
+        '<div class="q-actions">' +
+          (t.whatsapp ? '<a class="q-wa" href="https://wa.me/' + encodeURIComponent(t.whatsapp) + '" target="_blank" rel="noopener" aria-label="WhatsApp ' + esc(t.nome) + '">' + iconWhatsapp() + 'WhatsApp</a>' : '') +
+          (t.tel ? '<a class="q-tel" href="tel:' + esc(t.tel) + '" aria-label="Ligar para ' + esc(t.nome) + '">' + iconPhone() + 'Ligar</a>' : '') +
+        '</div></li>';
+    }).join('');
+    ul.innerHTML = items || '<li class="quick-item"><div class="q-city">Contatos em breve.</div></li>';
   }
 
   function boot(lojas){
@@ -359,19 +732,34 @@
     document.getElementById('year').textContent = new Date().getFullYear();
     updateHoursBadge();
     updateStats();
+    renderSocial();
+    renderFollow();
     populateCityFilter();
     renderStores(LOJAS);
     document.getElementById('search').addEventListener('input', applyFilters);
     document.getElementById('cityFilter').addEventListener('change', applyFilters);
 
-    var hasRealData = LOJAS.some(function(l){ return l.endereco && l.endereco.indexOf('[confirmar') === -1; });
-    if(hasRealData) document.getElementById('placeholderNote').style.display = 'none';
+    // Mostra o aviso enquanto houver endereço marcado "[confirmar ...]".
+    var allReal = LOJAS.length && LOJAS.every(function(l){ return !l.endereco || l.endereco.indexOf('[confirmar') === -1; });
+    if(allReal) document.getElementById('placeholderNote').style.display = 'none';
   }
 
   fetch('data/lojas.json')
     .then(function(r){ return r.json(); })
     .then(boot)
     .catch(function(){ boot([]); });
+
+  setupTabs();
+
+  var pTele = fetch('data/televendas.json')
+    .then(function(r){ return r.json(); })
+    .catch(function(){ return []; })
+    .then(function(t){ TELEVENDAS = t || []; renderQuickList(TELEVENDAS); });
+
+  pTele.then(function(){ return fetch('data/setores.json'); })
+    .then(function(r){ return r.json(); })
+    .then(renderSetores)
+    .catch(function(){ renderSetores([]); });
 })();
 </script>
 
