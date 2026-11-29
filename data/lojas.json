@@ -19,13 +19,5 @@
     "email": "partenon@redeatacadaodosmoveis.com.br",
     "horario": ["Seg a Sex · 9h às 19h", "Sáb · 9h às 18h", "Dom · 10h às 17h"],
     "ordem": 2
-  },
-  {
-    "id": "taquara",
-    "nome": "Atacadão dos Móveis — Taquara",
-    "cidade": "Taquara",
-    "endereco": "",
-    "email": "taquara@redeatacadaodosmoveis.com.br",
-    "ordem": 3
   }
 ]

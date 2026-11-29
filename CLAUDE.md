@@ -44,7 +44,7 @@ projeto peça explicitamente para mudar a identidade visual.
 - `data/lojas.json` — lojas físicas: endereço, e-mail da loja, horário,
   Instagram (string ou lista). Dados reais: Original (Alvorada) e Partenon
   (Av. Bento Gonçalves — a antiga "Bento" é a mesma loja, por isso tem os dois
-  Instagrams). Taquara ainda sem endereço/Instagram (`"endereco": ""`).
+  Instagrams). A loja de Taquara NÃO deve aparecer no site (decisão do dono).
 - `data/televendas.json` — os 2 números centrais do Televendas (atendem todas as
   lojas; ambos com WhatsApp).
 - `data/setores.json` — setores centrais da empresa (os setores NÃO são por
@@ -72,9 +72,8 @@ projeto peça explicitamente para mudar a identidade visual.
 
 ## Pendências conhecidas
 
-1. **Dados que faltam**: endereço e Instagram da loja de Taquara; telefone e
-   WhatsApp do SAC (o dono confirmou que existem, mas ainda não passou os
-   números).
+1. **SAC só por e-mail** (decisão do dono): não colocar telefone nem WhatsApp
+   do SAC.
 2. Existe também uma versão separada publicada como **Claude Artifact** (fora
    deste repositório) com edição ao vivo via banco de dados embutido — ela NÃO
    está conectada a este site real; foi um protótipo de autoatendimento de
