@@ -1,6 +1,6 @@
 # Landing Page — Atacadão dos Móveis
 
-Página pública com as lojas, o Televendas, o SAC e os setores do Atacadão dos Móveis, publicada em `www.redeatacadaodosmoveis.com.br` via GitHub Pages.
+Página pública com as lojas, o Televendas e os setores do Atacadão dos Móveis, publicada em `www.redeatacadaodosmoveis.com.br` via GitHub Pages.
 
 ## Como atualizar o conteúdo
 
@@ -18,10 +18,10 @@ Não precisa mexer no `index.html`. Cada assunto tem o seu arquivo na pasta `dat
 
 - `nome`, `exibir` (como o número aparece, ex: `(51) 98058-2000`), `whatsapp` (só números, com 55 + DDD), `tel` (ex: `+5551980582000`)
 
-### [`data/setores.json`](data/setores.json) — aba "Setores do Atacadão" e aba "SAC"
+### [`data/setores.json`](data/setores.json) — seção "Setores do Atacadão"
 
 - `nome`, `descricao`, `email`
-- Opcionais: `whatsapp` e `tel` (aparecem como botões). No SAC (`"id": "sac"`), um `whatsapp` também aparece na aba SAC.
+- Opcionais: `whatsapp` e `tel` (aparecem como botões). O SAC (`"id": "sac"`) fica guardado no arquivo, mas não aparece no site.
 
 ### Textos da seção "Explore os ambientes"
 

@@ -8,9 +8,9 @@ móveis (atacado/varejo) com venda B2C focada em loja física. O site está no a
 ## O que é este site
 
 Uma landing page institucional que lista as lojas físicas da rede, os setores de
-cada loja (Vendas, Montagem, Financeiro, SAC) e os contatos de cada setor
+cada loja (Vendas, Montagem, Financeiro etc.) e os contatos de cada setor
 (WhatsApp, e-mail, telefone). Também mostra horário de funcionamento (com badge
-aberto/fechado em tempo real), busca e filtro por cidade.
+aberto/fechado em tempo real) e o Televendas em destaque.
 
 Conteúdo planejado originalmente a partir de um plano gerado no "ARKOM Genesis"
 (solução 405) — ver histórico do projeto se precisar do plano original.
@@ -30,12 +30,16 @@ projeto peça explicitamente para mudar a identidade visual.
 
 - `index.html` — página única (HTML/CSS/JS), sem build step, sem dependências
   externas além de fontes do Google Fonts. Lê os dados via `fetch` dos arquivos
-  em `data/`. Seções: menu no topo → hero (painel Televendas) →
+  em `data/`. Seções: menu no topo → hero (título com palavra que troca, painel Televendas) →
+  faixa amarela de categorias (clicável, leva ao ambiente) →
   Explore os ambientes (cenas SVG interativas Sala/Quarto/Cozinha & Jantar com
   pontos clicáveis que abrem o WhatsApp do Televendas com mensagem pronta;
-  textos em `var AMBIENTES`) → Nossas lojas → Atendimento (abas "SAC" e
-  "Setores do Atacadão") → Siga no Instagram → rodapé. Botão flutuante de
-  WhatsApp e animações ao rolar (desligadas com "reduzir movimento"). As cenas
+  textos em `var AMBIENTES`) → Nossas lojas → Atendimento ("Setores do
+  Atacadão": lista compacta que abre ao tocar, com botão Copiar e-mail; sem
+  SAC e sem Televendas, que já está no topo) → Siga no Instagram → rodapé. Botão
+  flutuante de WhatsApp no computador e barra de ações fixa embaixo no
+  celular (≤760px); tour automático nos ambientes, deslizar para trocar de
+  ambiente, barra de progresso e animações ao rolar (desligadas com "reduzir movimento"). As cenas
   são ilustrações de propósito: sem fotos reais dos produtos, não usar fotos de
   banco de imagens nem inventar preços/modelos. Se o dono mandar fotos reais,
   elas podem substituir as ilustrações.
@@ -72,8 +76,13 @@ projeto peça explicitamente para mudar a identidade visual.
 
 ## Pendências conhecidas
 
-1. **SAC só por e-mail** (decisão do dono): não colocar telefone nem WhatsApp
-   do SAC.
+1. **SAC fora da página inicial** (decisão do dono): o SAC não aparece no
+   site (o registro `sac` continua em `data/setores.json`, mas é filtrado no
+   `renderSetores`). Se voltar, é só por e-mail: nada de telefone/WhatsApp.
+   Também não mostrar a quantidade de lojas físicas no site.
+   O dono achou o site com informação demais: evitar repetir blocos (o
+   Televendas fica só no painel do topo + botão/barra de WhatsApp) e não
+   recolocar busca/filtro de lojas nem números de destaque no topo.
 2. Existe também uma versão separada publicada como **Claude Artifact** (fora
    deste repositório) com edição ao vivo via banco de dados embutido — ela NÃO
    está conectada a este site real; foi um protótipo de autoatendimento de

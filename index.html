@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Atacadão dos Móveis — Lojas, Setores e Contato</title>
-<meta name="description" content="Encontre a loja Atacadão dos Móveis mais perto de você: endereços, horários e contato direto com Vendas, Montagem, Financeiro e SAC.">
+<meta name="description" content="Encontre a loja Atacadão dos Móveis mais perto de você: endereços, horários e Televendas no WhatsApp e contato direto com cada setor.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +25,7 @@
     --radius: 16px;
     --display: 'Archivo Black', 'Inter', sans-serif;
     --body: 'Inter', system-ui, sans-serif;
-    /* layout: sticky top bar -> hero -> store directory (search + cards) -> footer */
+    
   }
 
   *{ box-sizing: border-box; }
@@ -67,6 +67,8 @@
   .logo .dos{ color: var(--blue); }
   .topnav{ display:flex; gap: 4px; margin-left: auto; margin-right: 8px; }
   .topnav a{ text-decoration:none; color: var(--muted); font-weight: 700; font-size: 14px; padding: 8px 12px; border-radius: 9px; transition: color .15s, background .15s; }
+  .topnav a.nav-tv{ color: #05230f; background: #22c55e; }
+  .topnav a.nav-tv:hover{ color: #05230f; background: #22c55e; filter: brightness(1.08); }
   .topnav a:hover{ color: var(--text); background: var(--surface); }
   @media (max-width: 900px){ .topnav{ display:none; } }
   .logo .main{ color: var(--yellow); }
@@ -119,10 +121,6 @@
   .hero p.sub{ color: var(--muted); font-size: 18px; margin-top:20px; max-width: 48ch; }
   .hero-cta{ display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
   .btn-lg{ padding: 15px 24px; font-size: 16px; }
-  .hero-proof{ list-style:none; margin: 34px 0 0; padding:0; display:flex; flex-wrap:wrap; gap: 28px; }
-  .hero-proof li{ display:flex; flex-direction:column; }
-  .hero-proof b{ font-family: var(--display); font-size: 28px; color: var(--text); line-height:1.1; }
-  .hero-proof span{ font-size: 12.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
 
   .hero-panel{
     background: linear-gradient(160deg, var(--surface) 0%, var(--surface-2) 100%);
@@ -138,7 +136,15 @@
     display:flex; align-items:center; justify-content:space-between; gap:12px;
     background: var(--bg); border:1px solid var(--border); border-radius: 14px; padding: 12px 12px 12px 16px;
   }
-  .quick-item .q-name{ font-weight: 800; font-size: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .quick-item .q-name{ font-family: var(--display); font-size: 22px; letter-spacing: .01em; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--yellow); }
+  .quick-item{ border-color: rgba(34,197,94,.35); flex-wrap: wrap; padding: 14px; }
+  .quick-item .q-actions{ width: 100%; }
+  .quick-item .q-actions a{ flex: 1 1 0; justify-content: center; padding: 12px 14px; font-size: 14.5px; }
+  .quick-item .q-name{ font-size: 26px; }
+  .quick-item:hover{ border-color: #22c55e; }
+  .panel-sub{ margin: -8px 0 14px; font-size: 13.5px; color: var(--muted); }
+  .panel-sub b{ color: var(--text); }
+
   .quick-item .q-city{ font-size: 12.5px; color: var(--muted); }
   .q-wa{
     display:inline-flex; align-items:center; gap:8px; flex: 0 0 auto;
@@ -201,16 +207,6 @@
   .section-head h2{ font-size: clamp(24px, 3.4vw, 32px); }
   .section-head p{ color: var(--muted); margin: 6px 0 0; font-size:14.5px; }
 
-  .filters{
-    display:flex; gap:10px; flex-wrap:wrap; margin-bottom: 26px;
-  }
-  .filters input, .filters select{
-    background: var(--surface); border:1px solid var(--border); color: var(--text);
-    border-radius: 10px; padding: 11px 14px; font-size: 14px; font-family: var(--body);
-  }
-  .filters input{ flex: 1 1 220px; }
-  .filters input:focus, .filters select:focus{ outline: 2px solid var(--yellow); outline-offset: 1px; }
-
   .store-grid{ display:grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
   .store-card{
     background: var(--surface); border:1px solid var(--border); border-radius: var(--radius);
@@ -247,10 +243,6 @@
 
   .empty{ color: var(--muted); font-size:14px; padding: 30px; text-align:center; border:1px dashed var(--border); border-radius: 12px; }
 
-  .placeholder-note{
-    margin-top: 28px; background: rgba(255,200,44,0.08); border:1px solid rgba(255,200,44,0.35);
-    border-radius: 12px; padding: 14px 16px; font-size: 13px; color: #ffe39a;
-  }
 
   /* ---------- Ambientes interativos ---------- */
   .amb{ padding: 56px 0 32px; }
@@ -343,50 +335,26 @@
   .tab:focus-visible{ outline: 2px solid var(--blue); outline-offset: 2px; }
   .tab-panel[hidden]{ display:none; }
 
-  .sac-grid{
-    display:grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items:start;
-    background: var(--surface); border:1px solid var(--border); border-top: 3px solid var(--yellow);
-    border-radius: 20px; padding: 28px;
-  }
-  .sac-main h3{ font-size: clamp(22px, 3vw, 30px); }
-  .sac-main p{ color: var(--muted); margin: 12px 0 0; max-width: 52ch; }
-  .sac-cta{ display:flex; flex-wrap:wrap; gap:10px; margin-top: 22px; }
-  .sac-mail{ font-size: 13.5px; color: var(--muted); margin-top: 12px; }
-  .sac-mail a{ color: var(--text); font-weight: 700; }
-  .sac-steps{ list-style:none; margin:0; padding:0; counter-reset: passo; display:flex; flex-direction:column; gap:12px; }
-  .sac-steps li{
-    counter-increment: passo; position:relative; padding: 14px 14px 14px 56px;
-    background: var(--bg); border:1px solid var(--border); border-radius: 14px;
-  }
-  .sac-steps li::before{
-    content: counter(passo); position:absolute; left:14px; top:14px;
-    width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center;
-    background: rgba(59,130,246,0.15); color: #93c5fd; font-weight: 800; font-size: 13px;
-  }
-  .sac-steps b{ display:block; font-size: 14.5px; }
-  .sac-steps span{ display:block; font-size: 13px; color: var(--muted); margin-top:2px; }
-  .sac-hint{
-    margin-top: 14px; font-size: 14px; color: var(--muted);
-    background: rgba(59,130,246,0.08); border:1px solid rgba(59,130,246,0.3); border-radius: 12px; padding: 12px 16px;
-  }
-  .sac-hint b{ color: var(--text); }
-  .sac-hint a{ color: #93c5fd; font-weight: 700; }
-
-  .dept-grid{ display:grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
-  .dept{
-    display:flex; flex-direction:column; gap: 8px;
-    background: var(--surface); border:1px solid var(--border); border-radius: 16px; padding: 18px;
-  }
-  .dept.highlight{ border-color: rgba(255,200,44,0.5); }
-  .dept h3{ font-family: var(--body); font-weight: 800; font-size: 16px; }
-  .dept p{ margin:0; font-size: 13.5px; color: var(--muted); flex: 1 1 auto; }
-  .dept-actions{ display:flex; flex-wrap:wrap; gap:8px; margin-top: 6px; }
+  .dept-grid{ display:grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); align-items:start; }
+  .dept{ background: var(--surface); border:1px solid var(--border); border-radius: 14px; }
+  .dept[open]{ border-color: rgba(59,130,246,.55); }
+  .dept summary{ list-style:none; display:flex; align-items:center; gap: 12px; padding: 12px 14px; cursor:pointer; border-radius: 14px; }
+  .dept summary::-webkit-details-marker{ display:none; }
+  .dept summary:hover .dept-name{ color: var(--yellow); }
+  .dept summary:focus-visible{ outline: 2px solid var(--blue); outline-offset: 2px; }
+  .dept-name{ flex: 1 1 auto; font-weight: 800; font-size: 15px; transition: color .15s; }
+  .chev{ width: 10px; height: 10px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg) translate(-2px,-2px); transition: transform .2s ease; }
+  .dept[open] .chev{ transform: rotate(-135deg); }
+  .dept-body{ padding: 0 14px 14px; }
+  .dept-body p{ margin: 0 0 10px; font-size: 13.5px; color: var(--muted); }
+  .dept-actions{ display:flex; flex-wrap:wrap; gap:8px; }
   .dept-mail{
     display:inline-flex; align-items:center; gap:8px; max-width:100%;
     font-size: 12.5px; font-weight: 700; text-decoration:none; color: var(--text);
     background: var(--surface-2); border:1px solid var(--border); border-radius: 9px; padding: 8px 12px;
   }
   .dept-mail span{ overflow-wrap: anywhere; }
+  .dept-actions .dept-mail{ flex: 1 1 100%; font-size: 12px; }
   .dept-mail:hover{ border-color: var(--blue); }
   .dept-mail svg, .dept-actions .q-wa svg, .dept-actions .q-tel svg{ width:16px; height:16px; flex: 0 0 16px; }
   .dept-actions .q-wa, .dept-actions .q-tel{ padding: 8px 12px; font-size: 13px; }
@@ -401,6 +369,7 @@
     background: linear-gradient(135deg, rgba(255,200,44,0.12), rgba(59,130,246,0.10)), var(--surface);
     border: 1px solid var(--border); border-radius: 24px; padding: 36px;
   }
+  .follow-box > *{ min-width: 0; }
   .follow-copy h2{ font-size: clamp(26px, 3.6vw, 38px); }
   .follow-copy h2 .hl{ color: var(--yellow); }
   .follow-copy p{ color: var(--muted); margin: 12px 0 0; max-width: 42ch; }
@@ -440,13 +409,111 @@
   .link-btn.ig:hover{ border-color: #e1306c; }
   .copy{ color: var(--muted); font-size:12.5px; margin-top:18px; }
 
+  /* ---------- Barra de progresso de leitura ---------- */
+  .progress{
+    position: fixed; top:0; left:0; z-index: 40; height: 3px; width: 100%;
+    transform-origin: 0 50%; transform: scaleX(0); pointer-events:none;
+    background: linear-gradient(90deg, var(--yellow), var(--blue));
+  }
+
+  /* ---------- Destaques do topo ---------- */
+  .hero-bg::after{
+    content:""; position:absolute; inset:0;
+    background: radial-gradient(420px 320px at var(--mx, 70%) var(--my, 30%), rgba(255,200,44,0.10), transparent 70%);
+    transition: background .2s;
+  }
+  .rotator{ display:block; }
+  @media (prefers-reduced-motion: no-preference){
+    .rotator.out{ animation: rotOut .28s ease forwards; }
+    .rotator.in{ animation: rotIn .38s ease; }
+    @keyframes rotOut{ to{ opacity:0; transform: translateY(-.25em); filter: blur(4px); } }
+    @keyframes rotIn{ from{ opacity:0; transform: translateY(.3em); filter: blur(4px); } to{ opacity:1; transform:none; filter:none; } }
+    .btn-primary{ position:relative; overflow:hidden; }
+    .btn-primary::after{
+      content:""; position:absolute; top:0; bottom:0; width: 40%; left:-60%;
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent);
+      transform: skewX(-20deg); animation: shine 4.5s ease-in-out infinite;
+    }
+    @keyframes shine{ 0%, 70%{ left:-60%; } 100%{ left: 130%; } }
+    .hero-panel{ animation: floaty 6s ease-in-out infinite; }
+    @keyframes floaty{ 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-6px); } }
+  }
+  .live-dot{ display:inline-block; width:8px; height:8px; border-radius:50%; background: var(--success); margin-right:6px; vertical-align: 1px; box-shadow: 0 0 0 3px rgba(34,197,94,.2); }
+
+  /* ---------- Faixa de categorias ---------- */
+  .ticker{ background: var(--yellow); color: var(--yellow-ink); overflow:hidden; transform: rotate(-1.2deg); margin: 0 -12px; box-shadow: 0 10px 30px -12px rgba(255,200,44,.45); }
+  .ticker-wrap{ overflow:hidden; padding: 30px 0 14px; }
+  .ticker-track{ display:flex; width:max-content; }
+  .ticker a{
+    display:flex; align-items:center; gap: 22px; padding: 13px 0 13px 22px;
+    font-family: var(--display); font-size: clamp(15px, 2.2vw, 21px); text-transform: uppercase;
+    text-decoration:none; white-space:nowrap; letter-spacing: .01em;
+  }
+  .ticker a::after{ content:"✦"; color: var(--blue); font-size: .8em; }
+  .ticker a:hover, .ticker a:focus-visible{ text-decoration: underline; text-underline-offset: 4px; }
+  @media (prefers-reduced-motion: no-preference){
+    .ticker-track{ animation: ticker 38s linear infinite; }
+    .ticker:hover .ticker-track, .ticker:focus-within .ticker-track{ animation-play-state: paused; }
+    @keyframes ticker{ to{ transform: translateX(-50%); } }
+  }
+  @media (prefers-reduced-motion: reduce){ .ticker{ overflow-x:auto; } }
+
+  /* ---------- Cartões com mais vida ---------- */
+  .store-card, .follow-card{ transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+  .store-card:hover{ transform: translateY(-4px); border-color: rgba(255,200,44,.55); box-shadow: 0 24px 50px -28px rgba(255,200,44,.45); }
+  .store-top{ position: relative; }
+  .store-num{ position:absolute; right: 18px; bottom: 6px; font-family: var(--display); font-size: 64px; line-height:1; color: rgba(255,255,255,.04); pointer-events:none; }
+  .store-status{ display:inline-flex; align-items:center; font-size: 12px; font-weight: 800; color: var(--success); margin-top: 10px; }
+  .store-status.closed{ color: #f87171; }
+  .store-status.closed .live-dot{ background:#ef4444; box-shadow: 0 0 0 3px rgba(239,68,68,.2); }
+  .link-btn.go{ background: var(--yellow); color: var(--yellow-ink); border-color: var(--yellow); }
+  .link-btn.go:hover{ filter: brightness(1.08); }
+  .link-btn.go svg{ width:16px; height:16px; margin:0; opacity:1; }
+  .dept-ico{
+    flex: 0 0 36px; width:36px; height:36px; border-radius: 10px; display:flex; align-items:center; justify-content:center;
+    background: rgba(59,130,246,.14); color: #93c5fd; font-size: 17px;
+  }
+  .copy-btn{
+    appearance:none; cursor:pointer; font: inherit; font-size: 12.5px; font-weight: 700;
+    color: var(--muted); background: transparent; border:1px dashed var(--border); border-radius: 9px; padding: 8px 12px;
+  }
+  .copy-btn:hover{ color: var(--text); border-color: var(--muted); }
+  .copy-btn.ok{ color: var(--success); border-color: var(--success); border-style: solid; }
+  .amb-stage{ touch-action: pan-y; }
+  .swipe-hint{ display:none; }
+
+  /* ---------- Barra de ações no celular ---------- */
+  .mbar{ display:none; }
+  @media (max-width: 760px){
+    body{ padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+    .fab{ display:none; }
+    .mbar{
+      position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 35;
+      display:grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 4px; padding: 6px;
+      background: rgba(23,23,26,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 14px 34px -10px rgba(0,0,0,.7);
+    }
+    .mbar a{
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap: 3px;
+      min-height: 48px; border-radius: 13px; text-decoration:none; color: var(--muted);
+      font-size: 11px; font-weight: 700;
+    }
+    .mbar a svg{ width: 20px; height: 20px; }
+    .mbar a:active{ background: var(--surface-2); }
+    .mbar .mbar-wa{ background: #22c55e; color: #05230f; font-weight: 800; }
+    .swipe-hint{ display:block; font-size: 12.5px; color: var(--muted); margin: 10px 0 0; text-align:center; }
+  }
+
   @media (max-width: 860px){
     .amb-grid{ grid-template-columns: 1fr; }
     .amb{ padding-top: 40px; }
-    .sac-grid{ grid-template-columns: 1fr; padding: 22px; }
     .follow-box{ grid-template-columns: 1fr; padding: 24px; gap: 22px; }
     .hero{ padding-top: 44px; }
-    .hero-grid{ grid-template-columns: 1fr; gap: 32px; }
+    .hero-grid{ grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .hero-copy{ display: contents; }
+    .hero-copy > *{ justify-self: start; }
+    .hero-copy > .hero-cta, .hero-copy > p.sub{ justify-self: stretch; }
+    .hero-panel{ order: 1; margin-top: 28px; }
     .perks{ grid-template-columns: 1fr 1fr; margin-top: 40px; }
     .perks li, .perks li + li{ padding: 18px 12px 18px 0; border-left: none; }
     .perks li:nth-child(even){ padding-left: 12px; border-left: 1px solid var(--border); }
@@ -465,15 +532,13 @@
     .fab span{ display:none; }
     .amb-card .btn{ flex: 1 1 100%; justify-content: center; }
     .tab{ flex: 1 1 0; padding: 10px 8px; font-size: 13.5px; }
-    .sac-cta .btn{ flex: 1 1 100%; justify-content:center; }
   }
   @media (max-width: 340px){
     body .topbar .logo{ font-size: 12.5px; }
   }
   @media (max-width: 420px){
-    .hero-proof{ gap: 18px; }
-    .hero-proof b{ font-size: 22px; }
     .quick-item{ flex-wrap: wrap; }
+    .quick-item .q-name{ font-size: 22px; }
     .q-actions{ width: 100%; }
     .q-actions a{ flex: 1 1 0; justify-content: center; }
     .hours-pill{ font-size: 12px; padding: 6px 10px; gap:6px; }
@@ -485,12 +550,13 @@
 </style>
 </head>
 <body>
+<div class="progress" id="progress" aria-hidden="true"></div>
 
 <div class="topbar">
   <div class="wrap topbar-inner">
     <a class="logo" href="#" aria-label="Atacadão dos Móveis, voltar ao topo"><span class="main">ATACADÃO</span> <span class="dos">DOS</span> <span class="main">MÓVEIS</span></a>
     <nav class="topnav" aria-label="Seções">
-      <a href="#ambientes">Ambientes</a><a href="#lojas">Lojas</a><a href="#atendimento">Atendimento</a><a href="#instagram">Instagram</a>
+      <a class="nav-tv" href="#televendas">Televendas</a><a href="#ambientes">Ambientes</a><a href="#lojas">Lojas</a><a href="#atendimento">Atendimento</a><a href="#instagram">Instagram</a>
     </nav>
     <div class="hours-pill"><span class="dot"></span><span id="hoursLabel">Seg a Sex 9h–19h · Sáb 9h–18h · Dom 10h–17h</span></div>
   </div>
@@ -501,26 +567,22 @@
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <span class="eyebrow">Móveis e estofados · atacado e varejo</span>
-      <h1>Móveis para <span class="hl">a casa inteira</span> pelo <span class="hl-box">menor preço</span></h1>
+      <h1 aria-label="Móveis para a casa inteira pelo menor preço"><span aria-hidden="true">Móveis para <span class="hl rotator" id="rotator">a casa inteira</span> pelo <span class="hl-box">menor preço</span></span></h1>
       <p class="sub">A maior variedade de móveis e estofados, com montagem e atendimento direto em cada loja. Escolha a sua e fale com a equipe agora.</p>
       <div class="hero-cta">
         <a class="btn btn-primary btn-lg" href="#lojas">Encontrar minha loja <span aria-hidden="true">→</span></a>
         <a class="btn btn-ghost btn-lg" href="#instagram">Siga no Instagram</a>
       </div>
-      <ul class="hero-proof">
-        <li><b id="statLojas">3</b><span>lojas físicas</span></li>
-        <li><b>37,7mil</b><span>seguidores</span></li>
-        <li><b id="statSetores">9</b><span>setores de atendimento</span></li>
-      </ul>
     </div>
 
-    <aside class="hero-panel" aria-labelledby="quickTitle">
+    <aside class="hero-panel" id="televendas" aria-labelledby="quickTitle">
       <div class="panel-head">
         <h2 id="quickTitle">Televendas</h2>
         <span class="panel-tag">Atende todas as lojas</span>
       </div>
+      <p class="panel-sub" id="panelSub">Chame no <b>WhatsApp</b> ou ligue para um dos números:</p>
       <ul class="quick-list" id="quickList"></ul>
-      <p class="panel-foot">Compre sem sair de casa. SAC, Assistência, Financeiro e os outros setores estão em <a href="#atendimento">Atendimento</a>.</p>
+      <p class="panel-foot">Compre sem sair de casa. Assistência, Financeiro e os outros setores estão em <a href="#atendimento">Atendimento</a>.</p>
     </aside>
   </div>
 
@@ -529,10 +591,12 @@
       <li><span class="perk-ico" aria-hidden="true">★</span><div><b>Maior variedade</b><span>Móveis e estofados para todos os ambientes</span></div></li>
       <li><span class="perk-ico" aria-hidden="true">$</span><div><b>Preço de atacado</b><span>O melhor preço do mercado, também no varejo</span></div></li>
       <li><span class="perk-ico" aria-hidden="true">⚒</span><div><b>Montagem</b><span>Equipe própria de montagem em cada loja</span></div></li>
-      <li><span class="perk-ico" aria-hidden="true">✆</span><div><b>Atendimento direto</b><span>SAC e contato de cada setor</span></div></li>
+      <li><span class="perk-ico" aria-hidden="true">✆</span><div><b>Atendimento direto</b><span>Contato direto com cada setor</span></div></li>
     </ul>
   </div>
 </section>
+
+<div class="ticker-wrap"><nav class="ticker" aria-label="Categorias"><div class="ticker-track" id="tickerTrack"></div></nav></div>
 
 <section class="amb" id="ambientes">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -655,6 +719,7 @@
       </div>
       <div class="amb-card" id="ambCard" aria-live="polite"></div>
     </div>
+    <p class="swipe-hint" aria-hidden="true">← Deslize a ilustração para trocar de ambiente →</p>
     <p class="amb-note">Ilustrações. Os modelos, cores e a disponibilidade variam por loja: consulte o Televendas ou venha conhecer pessoalmente.</p>
   </div>
 </section>
@@ -668,17 +733,7 @@
       </div>
     </div>
 
-    <div class="filters">
-      <input id="search" type="text" placeholder="Buscar por loja, bairro ou cidade...">
-      <select id="cityFilter">
-        <option value="">Todas as cidades</option>
-      </select>
-    </div>
-
     <div class="store-grid" id="storeGrid"></div>
-    <div class="placeholder-note" id="placeholderNote">
-      Os contatos dos setores (WhatsApp, e-mail e telefone) acima ainda são dados de exemplo e estão sendo atualizados. Para atualizar, edite o arquivo <code>data/lojas.json</code> deste repositório (ou peça para o Claude atualizar).
-    </div>
   </div>
 </section>
 
@@ -686,38 +741,12 @@
   <div class="wrap">
     <div class="section-head">
       <div>
-        <h2>Atendimento</h2>
-        <p>Fale direto com o SAC ou com o setor certo para o seu assunto.</p>
+        <span class="eyebrow">Atendimento</span>
+        <h2>Setores do Atacadão</h2>
+        <p>Toque no setor para ver o contato.</p>
       </div>
     </div>
-
-    <div class="tabs" role="tablist" aria-label="Atendimento">
-      <button class="tab" role="tab" id="tab-sac" aria-controls="panel-sac" aria-selected="true">SAC</button>
-      <button class="tab" role="tab" id="tab-setores" aria-controls="panel-setores" aria-selected="false" tabindex="-1">Setores do Atacadão</button>
-    </div>
-
-    <div class="tab-panel" role="tabpanel" id="panel-sac" aria-labelledby="tab-sac">
-      <div class="sac-grid">
-        <div class="sac-main">
-          <span class="eyebrow">Serviço de Atendimento ao Cliente</span>
-          <h3>Teve algum problema? O SAC resolve com você.</h3>
-          <p>O SAC cuida de reclamações, elogios e de qualquer caso que não foi resolvido no primeiro atendimento. A gente entende o que aconteceu e aciona o setor responsável até chegar na solução.</p>
-          <div class="sac-cta" id="sacCta"></div>
-        </div>
-        <ol class="sac-steps" aria-label="Como funciona">
-          <li><b>Você fala com o SAC</b><span>Conte o que aconteceu, com o número do pedido ou da nota, se tiver.</span></li>
-          <li><b>O SAC aciona o setor certo</b><span>Assistência, Logística, Financeiro ou a sua loja, conforme o caso.</span></li>
-          <li><b>Acompanhamento até a solução</b><span>Se o setor não resolver, o caso sobe para a Gerência Geral.</span></li>
-        </ol>
-      </div>
-      <div class="sac-hint">
-        <b>Produto com defeito?</b> Fale com a <a href="#atendimento" data-goto="setores">Assistência</a>: garantia, visita técnica e reparos, com prazo de até 30 dias para resolver.
-      </div>
-    </div>
-
-    <div class="tab-panel" role="tabpanel" id="panel-setores" aria-labelledby="tab-setores" hidden>
-      <div class="dept-grid" id="deptGrid"></div>
-    </div>
+    <div class="dept-grid" id="deptGrid"></div>
   </div>
 </section>
 
@@ -746,6 +775,13 @@
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11 11 0 0 0 3.2 17L2 22l5.2-1.4A11 11 0 1 0 20.5 3.5Zm-8.4 17a9 9 0 0 1-4.6-1.3l-.3-.2-3 .8.8-3-.2-.3A9 9 0 1 1 12.1 20.5Zm5-6.8c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.5.1-.6l.4-.5c.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.7 1.9-1.3.2-.6.2-1.1.2-1.3 0-.1-.2-.2-.5-.3Z"/></svg>
   <span>Televendas</span>
 </a>
+
+<nav class="mbar" aria-label="Ações rápidas">
+  <a class="mbar-wa" id="mbarWa" href="#lojas"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11 11 0 0 0 3.2 17L2 22l5.2-1.4A11 11 0 1 0 20.5 3.5Zm-8.4 17a9 9 0 0 1-4.6-1.3l-.3-.2-3 .8.8-3-.2-.3A9 9 0 1 1 12.1 20.5Zm5-6.8c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.5.1-.6l.4-.5c.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.7 1.9-1.3.2-.6.2-1.1.2-1.3 0-.1-.2-.2-.5-.3Z"/></svg>WhatsApp</a>
+  <a href="#ambientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11h18v6H3z"/><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3M5 17v2M19 17v2"/></svg>Ambientes</a>
+  <a href="#lojas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Lojas</a>
+  <a href="#instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>Instagram</a>
+</nav>
 
 <script>
 (function(){
@@ -791,43 +827,24 @@
       grid.innerHTML = '<div class="empty">Nenhuma loja cadastrada ainda.</div>';
       return;
     }
-    grid.innerHTML = list.map(function(loja){
+    var st = statusAgora();
+    grid.innerHTML = list.map(function(loja, idx){
       var mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(temEndereco(loja) ? loja.endereco : 'Atacadão dos Móveis ' + loja.cidade + ' RS');
       return '<div class="store-card" data-city="' + esc(loja.cidade) + '">' +
         '<div class="store-top">' +
           '<div class="store-name-row"><div class="store-name">' + esc(loja.nome) + '</div><span class="store-city">' + esc(lugar(loja)) + '</span></div>' +
+          '<div class="store-status' + (st.open ? '' : ' closed') + '"><span class="live-dot"></span>' + (st.open ? 'Aberta agora · ' : 'Fechada agora · ') + esc(st.detail) + '</div>' +
           '<div class="store-addr">' + iconPin() + '<span>' + (temEndereco(loja) ? esc(loja.endereco) : 'Endereço em breve. Fale com a loja pelo e-mail abaixo.') + '</span></div>' +
           (loja.horario ? '<div class="store-hours">' + iconClock() + '<span>' + [].concat(loja.horario).map(esc).join('<br>') + '</span></div>' : '') +
           (loja.email ? '<div class="store-hours">' + iconMail().replace('<svg ', '<svg class="icon" ') + '<a href="mailto:' + esc(loja.email) + '">' + esc(loja.email) + '</a></div>' : '') +
+          '<span class="store-num" aria-hidden="true">' + (idx + 1 < 10 ? '0' : '') + (idx + 1) + '</span>' +
         '</div>' +
         '<div class="store-actions">' +
-          '<a class="link-btn" href="' + mapsUrl + '" target="_blank" rel="noopener">Ver no mapa</a>' +
+          '<a class="link-btn go" href="' + mapsUrl + '" target="_blank" rel="noopener">' + iconPin() + 'Como chegar</a>' +
           igs(loja).map(function(h){ return '<a class="link-btn ig" href="https://www.instagram.com/' + encodeURIComponent(h) + '/" target="_blank" rel="noopener">' + iconInsta() + '@' + esc(h) + '</a>'; }).join('') +
         '</div>' +
       '</div>';
     }).join('');
-  }
-
-  function populateCityFilter(){
-    var sel = document.getElementById('cityFilter');
-    sel.innerHTML = '<option value="">Todas as cidades</option>';
-    var cities = Array.from(new Set(LOJAS.map(function(l){ return l.cidade; })));
-    cities.forEach(function(c){
-      var opt = document.createElement('option');
-      opt.value = c; opt.textContent = c;
-      sel.appendChild(opt);
-    });
-  }
-
-  function applyFilters(){
-    var q = (document.getElementById('search').value || '').toLowerCase();
-    var city = document.getElementById('cityFilter').value;
-    var filtered = LOJAS.filter(function(l){
-      var matchesQ = !q || (l.nome + ' ' + l.cidade + ' ' + (l.bairro || '') + ' ' + l.endereco).toLowerCase().indexOf(q) !== -1;
-      var matchesCity = !city || l.cidade === city;
-      return matchesQ && matchesCity;
-    });
-    renderStores(filtered);
   }
 
   // Horário de funcionamento (igual nas lojas). Dia: 0 = domingo ... 6 = sábado. [abre, fecha] em horas.
@@ -845,19 +862,20 @@
     }
   }
 
-  function updateHoursBadge(){
+  function statusAgora(){
     var n = agoraBrasilia(), hoje = HORARIO[n.day];
-    var open = hoje && n.h >= hoje[0] && n.h < hoje[1];
+    var open = !!hoje && n.h >= hoje[0] && n.h < hoje[1];
     var detail;
     if(open) detail = 'até ' + hoje[1] + 'h';
     else if(hoje && n.h < hoje[0]) detail = 'abre às ' + hoje[0] + 'h';
     else { var amanha = (n.day + 1) % 7; detail = 'abre ' + DIAS[amanha] + ' às ' + HORARIO[amanha][0] + 'h'; }
-    document.getElementById('hoursLabel').innerHTML = (open ? 'Aberto agora' : 'Fechado agora') + '<span class="long"> · ' + detail + '</span>';
-    document.querySelector('.hours-pill').classList.toggle('closed', !open);
+    return { open: open, detail: detail };
   }
 
-  function updateStats(){
-    document.getElementById('statLojas').textContent = LOJAS.length;
+  function updateHoursBadge(){
+    var st = statusAgora();
+    document.getElementById('hoursLabel').innerHTML = (st.open ? 'Aberto agora' : 'Fechado agora') + '<span class="long"> · ' + st.detail + '</span>';
+    document.querySelector('.hours-pill').classList.toggle('closed', !st.open);
   }
 
   function renderSocial(){
@@ -881,64 +899,43 @@
     return '<a class="dept-mail" href="mailto:' + esc(email) + '" title="' + esc(label || email) + '">' + iconMail() + '<span>' + esc(email) + '</span></a>';
   }
 
-  function renderSetores(setores){
-    var sac = setores.filter(function(s){ return s.id === 'sac'; })[0];
-    var stat = document.getElementById('statSetores');
-    if(stat && setores.length) stat.textContent = setores.length;
+  var ICONES_SETOR = { televendas: '☎', assistencia: '🛠', financeiro: '$', logistica: '🚚', marketing: '✦', compras: '🛒', rh: '👥', gerencia: '★' };
 
-    document.getElementById('sacCta').innerHTML = sac && sac.email
-      ? '<a class="btn btn-primary btn-lg" href="mailto:' + esc(sac.email) + '?subject=' + encodeURIComponent('Atendimento SAC') + '">' + iconMail() + 'Enviar e-mail ao SAC</a>' +
-        (sac.whatsapp ? '<a class="btn btn-ghost btn-lg" href="https://wa.me/' + encodeURIComponent(sac.whatsapp) + '" target="_blank" rel="noopener">' + iconWhatsapp() + 'WhatsApp do SAC</a>' : '') +
-        '<div class="sac-mail" style="flex-basis:100%">ou escreva para <a href="mailto:' + esc(sac.email) + '">' + esc(sac.email) + '</a></div>'
-      : '<div class="sac-mail">Contato do SAC em breve.</div>';
+  function copiar(texto, btn){
+    function ok(){ btn.textContent = 'Copiado!'; btn.classList.add('ok'); setTimeout(function(){ btn.textContent = 'Copiar'; btn.classList.remove('ok'); }, 1800); }
+    if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(texto).then(ok, function(){ fallback(); }); }
+    else fallback();
+    function fallback(){
+      var t = document.createElement('textarea'); t.value = texto; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); ok(); } catch(e){ window.location.href = 'mailto:' + texto; }
+      document.body.removeChild(t);
+    }
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('.copy-btn');
+    if(b) copiar(b.getAttribute('data-copy'), b);
+  });
+
+  function renderSetores(setores){
+    // O SAC não aparece na página inicial (decisão do dono). O registro continua em data/setores.json.
+    setores = (setores || []).filter(function(s){ return s.id !== 'sac'; });
+
+    // Televendas já tem destaque no topo; aqui ficam só os outros setores.
+    setores = setores.filter(function(s){ return !s.televendas; });
 
     document.getElementById('deptGrid').innerHTML = setores.map(function(s){
       var extra = '';
       if(s.whatsapp) extra += '<a class="q-wa" href="https://wa.me/' + encodeURIComponent(s.whatsapp) + '" target="_blank" rel="noopener">' + iconWhatsapp() + 'WhatsApp</a>';
       if(s.tel) extra += '<a class="q-tel" href="tel:' + esc(s.tel) + '">' + iconPhone() + 'Ligar</a>';
-      if(s.televendas && TELEVENDAS[0]) extra += '<a class="q-wa" href="https://wa.me/' + encodeURIComponent(TELEVENDAS[0].whatsapp) + '" target="_blank" rel="noopener">' + iconWhatsapp() + 'WhatsApp</a>' +
-        '<a class="q-tel" href="tel:' + esc(TELEVENDAS[0].tel) + '">' + iconPhone() + 'Ligar</a>';
-      return '<article class="dept' + (s.id === 'sac' || s.televendas ? ' highlight' : '') + '" id="setor-' + esc(s.id) + '">' +
-        '<h3>' + esc(s.nome) + '</h3>' +
-        '<p>' + esc(s.descricao || '') + '</p>' +
-        '<div class="dept-actions">' + (s.email ? mailBtn(s.email, 'E-mail ' + s.nome) : '') + extra + '</div>' +
-      '</article>';
+      return '<details class="dept" id="setor-' + esc(s.id) + '">' +
+        '<summary><span class="dept-ico" aria-hidden="true">' + (ICONES_SETOR[s.id] || '●') + '</span><span class="dept-name">' + esc(s.nome) + '</span><span class="chev" aria-hidden="true"></span></summary>' +
+        '<div class="dept-body">' +
+          '<p>' + esc(s.descricao || '') + '</p>' +
+          '<div class="dept-actions">' + (s.email ? mailBtn(s.email, 'E-mail ' + s.nome) + '<button type="button" class="copy-btn" data-copy="' + esc(s.email) + '" aria-label="Copiar e-mail ' + esc(s.nome) + '">Copiar</button>' : '') + extra + '</div>' +
+        '</div>' +
+      '</details>';
     }).join('');
-  }
-
-  function setupTabs(){
-    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs .tab'));
-    function select(tab, focus){
-      tabs.forEach(function(t){
-        var on = t === tab;
-        t.setAttribute('aria-selected', on ? 'true' : 'false');
-        t.tabIndex = on ? 0 : -1;
-        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-      });
-      if(focus) tab.focus();
-    }
-    tabs.forEach(function(t, i){
-      t.addEventListener('click', function(){ select(t); });
-      t.addEventListener('keydown', function(e){
-        var k = e.key, n = null;
-        if(k === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
-        else if(k === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
-        else if(k === 'Home') n = tabs[0];
-        else if(k === 'End') n = tabs[tabs.length - 1];
-        if(n){ e.preventDefault(); select(n, true); }
-      });
-    });
-    function fromHash(){
-      var h = location.hash.replace('#', '');
-      if(h === 'sac') select(document.getElementById('tab-sac'));
-      if(h === 'setores' || h.indexOf('setor-') === 0) select(document.getElementById('tab-setores'));
-    }
-    window.addEventListener('hashchange', fromHash);
-    fromHash();
-    document.addEventListener('click', function(e){
-      var a = e.target.closest && e.target.closest('[data-goto]');
-      if(a){ select(document.getElementById('tab-' + a.getAttribute('data-goto'))); }
-    });
   }
 
   function renderQuickList(linhas){
@@ -957,17 +954,9 @@
     LOJAS = lojas.slice().sort(function(a,b){ return (a.ordem||0) - (b.ordem||0); });
     document.getElementById('year').textContent = new Date().getFullYear();
     updateHoursBadge();
-    updateStats();
     renderSocial();
     renderFollow();
-    populateCityFilter();
     renderStores(LOJAS);
-    document.getElementById('search').addEventListener('input', applyFilters);
-    document.getElementById('cityFilter').addEventListener('change', applyFilters);
-
-    // Mostra o aviso enquanto houver endereço marcado "[confirmar ...]".
-    var allReal = LOJAS.length && LOJAS.every(function(l){ return !l.endereco || l.endereco.indexOf('[confirmar') === -1; });
-    if(allReal) document.getElementById('placeholderNote').style.display = 'none';
   }
 
   fetch('data/lojas.json')
@@ -1087,14 +1076,109 @@
       });
     });
 
+    // Deslizar o dedo na ilustração troca de ambiente.
+    var stage = document.querySelector('.amb-stage'), x0 = null, y0 = null;
+    stage.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    stage.addEventListener('touchend', function(e){
+      if(x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+      if(Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      var i = tabs.map(function(t){ return t.id.replace('tab-', ''); }).indexOf(current.room);
+      selectRoom(tabs[(i + (dx < 0 ? 1 : -1) + tabs.length) % tabs.length]);
+      stop();
+    }, { passive: true });
+
+    // Tour automático pelos itens até a pessoa interagir (só com movimento permitido).
+    var timer = null, visivel = false, section = document.getElementById('ambientes');
+    function stop(){ if(timer){ clearInterval(timer); timer = null; } section.dataset.tour = 'off'; }
+    function step(){
+      if(!visivel || document.hidden) return;
+      var itens = AMBIENTES[current.room].itens;
+      var i = itens.map(function(x){ return x.id; }).indexOf(current.item);
+      if(i < itens.length - 1) pick(current.room, itens[i + 1].id);
+      else {
+        var t = tabs.map(function(t){ return t.id.replace('tab-', ''); }).indexOf(current.room);
+        selectRoom(tabs[(t + 1) % tabs.length]);
+      }
+    }
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!reduce && 'IntersectionObserver' in window){
+      new IntersectionObserver(function(en){ visivel = en[0].isIntersecting; }, { threshold: 0.5 }).observe(stage);
+      timer = setInterval(step, 4200);
+      ['pointerdown', 'keydown', 'touchstart'].forEach(function(ev){ section.addEventListener(ev, stop, { passive: true }); });
+    }
+
     pick('sala', 'sofa');
-    return function refresh(){ pick(current.room, current.item); };
+    return {
+      refresh: function(){ pick(current.room, current.item); },
+      go: function(room, item){
+        stop();
+        var tab = document.getElementById('tab-' + room);
+        if(tab.getAttribute('aria-selected') !== 'true') selectRoom(tab);
+        pick(room, item);
+      }
+    };
+  }
+
+  /* ---------- Faixa de categorias (clicável) ---------- */
+  function setupTicker(amb){
+    var track = document.getElementById('tickerTrack');
+    var links = [];
+    Object.keys(AMBIENTES).forEach(function(room){
+      AMBIENTES[room].itens.forEach(function(it){ links.push({ room: room, item: it.id, titulo: it.titulo }); });
+    });
+    function html(hidden){
+      return links.map(function(l){
+        return '<a href="#ambientes" data-room="' + l.room + '" data-item="' + l.item + '"' + (hidden ? ' tabindex="-1" aria-hidden="true"' : '') + '>' + esc(l.titulo) + '</a>';
+      }).join('');
+    }
+    track.innerHTML = html(false) + html(true);
+    track.addEventListener('click', function(e){
+      var a = e.target.closest('a[data-room]');
+      if(a) amb.go(a.getAttribute('data-room'), a.getAttribute('data-item'));
+    });
+  }
+
+  /* ---------- Efeitos do topo ---------- */
+  function setupHeroFx(){
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Barra de progresso de leitura.
+    var bar = document.getElementById('progress');
+    function prog(){
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
+    }
+    window.addEventListener('scroll', prog, { passive: true }); prog();
+    if(reduce) return;
+    // Palavra que troca no título.
+    var rot = document.getElementById('rotator');
+    var frases = ['a casa inteira', 'a sua sala', 'o seu quarto', 'a sua cozinha'], k = 0;
+    setInterval(function(){
+      if(document.hidden) return;
+      rot.classList.remove('in'); rot.classList.add('out');
+      setTimeout(function(){
+        k = (k + 1) % frases.length; rot.textContent = frases[k];
+        rot.classList.remove('out'); rot.classList.add('in');
+      }, 280);
+    }, 2800);
+    // Luz que segue o mouse.
+    var hero = document.querySelector('.hero'), bg = document.querySelector('.hero-bg');
+    hero.addEventListener('pointermove', function(e){
+      if(e.pointerType !== 'mouse') return;
+      var r = hero.getBoundingClientRect();
+      bg.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      bg.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
   }
 
   /* ---------- Botão flutuante do Televendas ---------- */
   function setupFab(){
     var fab = document.getElementById('fab');
-    if(TELEVENDAS.length) fab.href = linkTelevendas('Olá! Vim pelo site do Atacadão dos Móveis e gostaria de atendimento.');
+    var mbar = document.getElementById('mbarWa');
+    if(TELEVENDAS.length){
+      fab.href = linkTelevendas('Olá! Vim pelo site do Atacadão dos Móveis e gostaria de atendimento.');
+      mbar.href = fab.href; mbar.target = '_blank'; mbar.rel = 'noopener';
+    }
     else { fab.removeAttribute('target'); fab.href = '#lojas'; }
     var hero = document.querySelector('.hero');
     function onScroll(){ fab.classList.toggle('show', window.scrollY > hero.offsetHeight * 0.6); }
@@ -1112,7 +1196,7 @@
     }, { rootMargin: '0px 0px -8% 0px' });
     function watch(){
       Array.prototype.forEach.call(document.querySelectorAll(
-        '.section-head, .amb-grid, .store-card, .sac-grid, .sac-hint, .dept, .follow-box, .perks li'
+        '.section-head, .amb-grid, .store-card, .dept, .follow-box, .perks li'
       ), function(el, i){
         if(el.classList.contains('reveal')) return;
         el.classList.add('reveal');
@@ -1127,14 +1211,15 @@
     window.addEventListener('beforeprint', function(){ document.documentElement.classList.remove('anim'); });
   }
 
-  setupTabs();
-  var refreshAmb = setupAmbientes();
+  var amb = setupAmbientes();
+  setupTicker(amb);
+  setupHeroFx();
   setupReveal();
 
   var pTele = fetch('data/televendas.json')
     .then(function(r){ return r.json(); })
     .catch(function(){ return []; })
-    .then(function(t){ TELEVENDAS = t || []; renderQuickList(TELEVENDAS); refreshAmb(); setupFab(); });
+    .then(function(t){ TELEVENDAS = t || []; renderQuickList(TELEVENDAS); amb.refresh(); setupFab(); });
 
   pTele.then(function(){ return fetch('data/setores.json'); })
     .then(function(r){ return r.json(); })
