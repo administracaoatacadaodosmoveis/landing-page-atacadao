@@ -6,6 +6,8 @@
 <title>Atacadão dos Móveis — Lojas, Setores e Contato</title>
 <meta name="description" content="Encontre a loja Atacadão dos Móveis mais perto de você: endereços, horários e Televendas no WhatsApp e contato direto com cada setor.">
 
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/logo-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -18,7 +20,6 @@
     --border: #2c2c31;
     --yellow: #ffc82c;
     --yellow-ink: #171208;
-    --blue: #3b82f6;
     --text: #f5f5f2;
     --muted: #a3a3ab;
     --success: #22c55e;
@@ -64,14 +65,67 @@
     white-space: nowrap;
   }
   .logo{ text-decoration: none; }
-  .logo .dos{ color: var(--blue); }
+  .logo .dos{ color: var(--yellow); }
+  .logo{ display:inline-flex; align-items:center; gap: 10px; }
+  .logo-mark{ width: 36px; height: 36px; flex: 0 0 36px; border-radius: 50%; transition: transform .5s cubic-bezier(.2,1.5,.4,1), box-shadow .3s ease; }
+  .logo:hover .logo-mark, .logo:focus-visible .logo-mark{ transform: rotate(-18deg) scale(1.12); box-shadow: 0 0 18px rgba(255,200,44,.55); }
+
+  /* ---------- Logo interativa do topo ---------- */
+  .brand{
+    position: relative; display:grid; place-items:center; width: 150px; height: 150px; margin: 0;
+    padding:0; border:0; background:none; cursor:pointer; perspective: 600px; -webkit-tap-highlight-color: transparent;
+  }
+  .brand-tilt{
+    position: relative; z-index: 1; width:100%; height:100%; display:block; border-radius:50%;
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .3s ease-out;
+    transform-style: preserve-3d;
+  }
+  .brand img{
+    width:100%; height:100%; border-radius:50%; display:block;
+    transform: rotate(var(--sr, 0deg));
+    box-shadow: 0 18px 40px -14px rgba(255,200,44,.55), 0 0 0 4px #0b0b0c;
+  }
+  .brand-tilt::after{
+    content:""; position:absolute; inset:0; border-radius:50%; pointer-events:none;
+    background: radial-gradient(circle at var(--gx, 30%) var(--gy, 25%), rgba(255,255,255,.28), transparent 45%);
+    mix-blend-mode: screen;
+  }
+  .brand::before{
+    content:""; position:absolute; inset: -22px; border-radius:50%; z-index:0; pointer-events:none;
+    background: radial-gradient(circle, rgba(255,200,44,.32), transparent 66%);
+  }
+  .brand-ring{
+    position:absolute; inset: -9px; border-radius:50%; z-index:0; pointer-events:none;
+    background: conic-gradient(var(--yellow) 0 22%, transparent 0 50%, rgba(255,255,255,.85) 0 72%, transparent 0);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+            mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  }
+  .brand:focus-visible{ outline: 3px solid var(--text); outline-offset: 14px; border-radius: 50%; }
+  .brand .spark{ position:absolute; left:50%; top:50%; width:10px; height:10px; margin:-5px; border-radius:50%; z-index:4; pointer-events:none; }
+  @media (prefers-reduced-motion: no-preference){
+    .brand img{ animation: brandIn .9s cubic-bezier(.2,1.4,.4,1) both; }
+    .brand.spin img{ animation: brandSpin .9s cubic-bezier(.3,1.3,.5,1); }
+    .brand.wiggle img{ animation: wiggle .7s ease; }
+    @keyframes wiggle{ 0%,100%{ transform: rotate(var(--sr,0deg)); } 25%{ transform: rotate(calc(var(--sr,0deg) - 12deg)) scale(1.06); } 60%{ transform: rotate(calc(var(--sr,0deg) + 9deg)) scale(1.04); } }
+    .brand-hint:not(.off){ animation: hintBob 1.6s ease-in-out infinite; }
+    @keyframes hintBob{ 0%,100%{ transform: translateX(0); } 50%{ transform: translateX(5px); } }
+    .brand-ring{ animation: ringSpin 7s linear infinite; }
+    .brand:hover .brand-ring{ animation-duration: 1.6s; }
+    .brand::before{ animation: glowPulse 3s ease-in-out infinite; }
+    .brand .spark{ animation: spark .8s ease-out forwards; }
+    @keyframes brandIn{ from{ transform: scale(.4) rotate(-120deg); opacity:0; } to{ transform: scale(1) rotate(var(--sr,0deg)); opacity:1; } }
+    @keyframes brandSpin{ 0%{ transform: rotate(var(--sr,0deg)) scale(1); } 50%{ transform: rotate(calc(var(--sr,0deg) + 200deg)) scale(1.15); } 100%{ transform: rotate(calc(var(--sr,0deg) + 360deg)) scale(1); } }
+    @keyframes ringSpin{ to{ transform: rotate(360deg); } }
+    @keyframes glowPulse{ 0%,100%{ opacity:.55; transform: scale(.95); } 50%{ opacity:1; transform: scale(1.06); } }
+    @keyframes spark{ to{ transform: translate(var(--dx), var(--dy)) scale(.2); opacity:0; } }
+  }
   .topnav{ display:flex; gap: 4px; margin-left: auto; margin-right: 8px; }
   .topnav a{ text-decoration:none; color: var(--muted); font-weight: 700; font-size: 14px; padding: 8px 12px; border-radius: 9px; transition: color .15s, background .15s; }
   .topnav a.nav-tv{ color: #05230f; background: #22c55e; }
   .topnav a.nav-tv:hover{ color: #05230f; background: #22c55e; filter: brightness(1.08); }
   .topnav a:hover{ color: var(--text); background: var(--surface); }
   @media (max-width: 900px){ .topnav{ display:none; } }
-  .logo .main{ color: var(--yellow); }
+  .logo .main{ color: var(--text); }
   .hours-pill{
     display:flex; align-items:center; gap:8px;
     background: var(--surface); border:1px solid var(--border);
@@ -96,7 +150,7 @@
     position:absolute; inset:0; pointer-events:none;
     background:
       radial-gradient(600px 380px at 85% 10%, rgba(255,200,44,0.16), transparent 70%),
-      radial-gradient(520px 360px at 0% 100%, rgba(59,130,246,0.14), transparent 70%),
+      radial-gradient(520px 360px at 0% 100%, rgba(255,200,44,0.06), transparent 70%),
       linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px) 0 0/48px 48px,
       linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px) 0 0/48px 48px;
     -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
@@ -104,13 +158,26 @@
   }
   .hero-grid{
     position: relative;
-    display:grid; gap: 40px;
+    display:grid; column-gap: 40px; row-gap: 0;
     grid-template-columns: 1.15fr 0.85fr;
+    grid-template-areas: "copy brand" "copy panel";
     align-items:center;
   }
+  .hero-copy{ grid-area: copy; }
+  .hero-panel{ grid-area: panel; align-self: start; }
+  .hero-brand{ grid-area: brand; align-self: end; justify-self: center; position: relative; z-index: 3; margin-bottom: -74px; display:flex; flex-direction:column; align-items:center; }
+  .hero-brand + .hero-panel{ padding-top: 90px; }
+  .brand-hint{
+    position:absolute; left: calc(100% + 6px); top: 26%; white-space: nowrap;
+    font-size: 12.5px; font-weight: 800; color: var(--yellow-ink); background: var(--yellow);
+    padding: 5px 11px; border-radius: 999px; box-shadow: 0 8px 20px -6px rgba(255,200,44,.6);
+    transition: opacity .4s ease, transform .4s ease;
+  }
+  .brand-hint::before{ content:""; position:absolute; left:-5px; top: 50%; margin-top:-5px; border: 5px solid transparent; border-left:0; border-right-color: var(--yellow); }
+  .brand-hint.off{ opacity:0; transform: translateX(-8px); pointer-events:none; }
   .eyebrow{
     display:inline-block; font-size: 12.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
-    color: var(--yellow); border-left: 3px solid var(--blue); padding-left: 10px; margin-bottom: 18px;
+    color: var(--yellow); border-left: 3px solid var(--yellow); padding-left: 10px; margin-bottom: 18px;
   }
   .hero h1{ font-size: clamp(36px, 6vw, 68px); line-height: 1.0; letter-spacing: -0.01em; }
   .hero h1 .hl{ color: var(--yellow); }
@@ -237,7 +304,7 @@
     border:1px solid var(--border); background: var(--surface); text-decoration:none;
   }
   .contact-btn.whatsapp:hover{ background:#22c55e; border-color:#22c55e; }
-  .contact-btn.email:hover{ background: var(--blue); border-color: var(--blue); }
+  .contact-btn.email:hover{ background: var(--yellow); border-color: var(--yellow); }
   .contact-btn.phone:hover{ background: var(--yellow); border-color: var(--yellow); }
   .contact-btn svg{ width:16px; height:16px; }
 
@@ -271,7 +338,7 @@
     @keyframes pulse{ 0%{ transform: scale(.6); opacity:.9; } 100%{ transform: scale(1.4); opacity:0; } }
   }
   .hotspot:hover, .hotspot:focus-visible{ transform: scale(1.15); }
-  .hotspot:focus-visible{ outline: 3px solid var(--blue); outline-offset: 3px; }
+  .hotspot:focus-visible{ outline: 3px solid var(--text); outline-offset: 3px; }
   .hotspot[aria-pressed="true"]{ background: #fff; transform: scale(1.15); }
   .hotspot .tip{
     position:absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%);
@@ -332,16 +399,16 @@
   }
   .tab:hover{ color: var(--text); }
   .tab[aria-selected="true"]{ background: var(--yellow); color: var(--yellow-ink); }
-  .tab:focus-visible{ outline: 2px solid var(--blue); outline-offset: 2px; }
+  .tab:focus-visible{ outline: 2px solid var(--text); outline-offset: 2px; }
   .tab-panel[hidden]{ display:none; }
 
   .dept-grid{ display:grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); align-items:start; }
   .dept{ background: var(--surface); border:1px solid var(--border); border-radius: 14px; }
-  .dept[open]{ border-color: rgba(59,130,246,.55); }
+  .dept[open]{ border-color: rgba(255,200,44,.5); }
   .dept summary{ list-style:none; display:flex; align-items:center; gap: 12px; padding: 12px 14px; cursor:pointer; border-radius: 14px; }
   .dept summary::-webkit-details-marker{ display:none; }
   .dept summary:hover .dept-name{ color: var(--yellow); }
-  .dept summary:focus-visible{ outline: 2px solid var(--blue); outline-offset: 2px; }
+  .dept summary:focus-visible{ outline: 2px solid var(--text); outline-offset: 2px; }
   .dept-name{ flex: 1 1 auto; font-weight: 800; font-size: 15px; transition: color .15s; }
   .chev{ width: 10px; height: 10px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg) translate(-2px,-2px); transition: transform .2s ease; }
   .dept[open] .chev{ transform: rotate(-135deg); }
@@ -355,7 +422,7 @@
   }
   .dept-mail span{ overflow-wrap: anywhere; }
   .dept-actions .dept-mail{ flex: 1 1 100%; font-size: 12px; }
-  .dept-mail:hover{ border-color: var(--blue); }
+  .dept-mail:hover{ border-color: var(--yellow); }
   .dept-mail svg, .dept-actions .q-wa svg, .dept-actions .q-tel svg{ width:16px; height:16px; flex: 0 0 16px; }
   .dept-actions .q-wa, .dept-actions .q-tel{ padding: 8px 12px; font-size: 13px; }
   .store-hours a{ color: var(--text); text-decoration: none; word-break: break-all; }
@@ -366,7 +433,7 @@
   .follow-box{
     position: relative; overflow: hidden;
     display:grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items:center;
-    background: linear-gradient(135deg, rgba(255,200,44,0.12), rgba(59,130,246,0.10)), var(--surface);
+    background: linear-gradient(135deg, rgba(255,200,44,0.12), rgba(255,255,255,0.03)), var(--surface);
     border: 1px solid var(--border); border-radius: 24px; padding: 36px;
   }
   .follow-box > *{ min-width: 0; }
@@ -413,7 +480,7 @@
   .progress{
     position: fixed; top:0; left:0; z-index: 40; height: 3px; width: 100%;
     transform-origin: 0 50%; transform: scaleX(0); pointer-events:none;
-    background: linear-gradient(90deg, var(--yellow), var(--blue));
+    background: var(--yellow);
   }
 
   /* ---------- Destaques do topo ---------- */
@@ -449,7 +516,7 @@
     font-family: var(--display); font-size: clamp(15px, 2.2vw, 21px); text-transform: uppercase;
     text-decoration:none; white-space:nowrap; letter-spacing: .01em;
   }
-  .ticker a::after{ content:"✦"; color: var(--blue); font-size: .8em; }
+  .ticker a::after{ content:"✦"; color: var(--yellow-ink); font-size: .8em; }
   .ticker a:hover, .ticker a:focus-visible{ text-decoration: underline; text-underline-offset: 4px; }
   @media (prefers-reduced-motion: no-preference){
     .ticker-track{ animation: ticker 38s linear infinite; }
@@ -471,7 +538,7 @@
   .link-btn.go svg{ width:16px; height:16px; margin:0; opacity:1; }
   .dept-ico{
     flex: 0 0 36px; width:36px; height:36px; border-radius: 10px; display:flex; align-items:center; justify-content:center;
-    background: rgba(59,130,246,.14); color: #93c5fd; font-size: 17px;
+    background: rgba(255,200,44,.12); color: var(--yellow); font-size: 17px;
   }
   .copy-btn{
     appearance:none; cursor:pointer; font: inherit; font-size: 12.5px; font-weight: 700;
@@ -513,7 +580,13 @@
     .hero-copy{ display: contents; }
     .hero-copy > *{ justify-self: start; }
     .hero-copy > .hero-cta, .hero-copy > p.sub{ justify-self: stretch; }
+    .hero-grid{ grid-template-areas: none; }
+    .hero-copy, .hero-panel, .hero-brand{ grid-area: auto; }
     .hero-panel{ order: 1; margin-top: 28px; }
+    .hero-brand{ order: -1; justify-self: start; margin: 0 0 22px; align-self: start; flex-direction: row; }
+    .hero-brand + .hero-panel{ padding-top: 24px; }
+    .brand{ width: 104px; height: 104px; }
+    .brand-hint{ position: relative; left: auto; top: auto; margin-left: 16px; }
     .perks{ grid-template-columns: 1fr 1fr; margin-top: 40px; }
     .perks li, .perks li + li{ padding: 18px 12px 18px 0; border-left: none; }
     .perks li:nth-child(even){ padding-left: 12px; border-left: 1px solid var(--border); }
@@ -544,6 +617,12 @@
     .hours-pill{ font-size: 12px; padding: 6px 10px; gap:6px; }
     .topbar-inner{ gap: 10px; padding: 12px 16px; }
     .topbar .logo{ font-size: 14px; }
+    .topbar .logo-mark{ width: 30px; height: 30px; flex-basis: 30px; }
+    .topbar .logo{ gap: 8px; }
+  }
+  @media (max-width: 400px){
+    .topbar .logo > span{ display:none; }
+    .topbar .logo-mark{ width: 38px; height: 38px; flex-basis: 38px; }
     .hours-pill .dot + span{ font-size: 11.5px; }
     .wrap{ padding: 0 16px; }
   }
@@ -554,7 +633,7 @@
 
 <div class="topbar">
   <div class="wrap topbar-inner">
-    <a class="logo" href="#" aria-label="Atacadão dos Móveis, voltar ao topo"><span class="main">ATACADÃO</span> <span class="dos">DOS</span> <span class="main">MÓVEIS</span></a>
+    <a class="logo" href="#" aria-label="Atacadão dos Móveis, voltar ao topo"><img class="logo-mark" src="assets/logo.webp" width="36" height="36" alt=""><span><span class="main">ATACADÃO</span> <span class="dos">DOS</span> <span class="main">MÓVEIS</span></span></a>
     <nav class="topnav" aria-label="Seções">
       <a class="nav-tv" href="#televendas">Televendas</a><a href="#ambientes">Ambientes</a><a href="#lojas">Lojas</a><a href="#atendimento">Atendimento</a><a href="#instagram">Instagram</a>
     </nav>
@@ -573,6 +652,11 @@
         <a class="btn btn-primary btn-lg" href="#lojas">Encontrar minha loja <span aria-hidden="true">→</span></a>
         <a class="btn btn-ghost btn-lg" href="#instagram">Siga no Instagram</a>
       </div>
+    </div>
+
+    <div class="hero-brand">
+      <button class="brand" id="brand" type="button" aria-label="Logo do Atacadão dos Móveis (toque para girar)"><span class="brand-ring" aria-hidden="true"></span><span class="brand-tilt"><img src="assets/logo.webp" width="150" height="150" alt="Atacadão dos Móveis" fetchpriority="high"></span></button>
+      <span class="brand-hint" id="brandHint" aria-hidden="true">Toque na logo ✦</span>
     </div>
 
     <aside class="hero-panel" id="televendas" aria-labelledby="quickTitle">
@@ -625,9 +709,9 @@
   <rect width="800" height="335" fill="url(#gWall)"/><rect y="335" width="800" height="115" fill="#1c1c21"/>
   <g stroke="#25252b" stroke-width="2"><line x1="0" y1="372" x2="800" y2="372"/><line x1="0" y1="412" x2="800" y2="412"/></g>
   <rect y="329" width="800" height="8" fill="#24242a"/>
-  <rect x="40" y="50" width="110" height="160" rx="6" fill="#1a2433" stroke="#2c3646" stroke-width="6"/><line x1="95" y1="50" x2="95" y2="210" stroke="#2c3646" stroke-width="4"/><line x1="40" y1="130" x2="150" y2="130" stroke="#2c3646" stroke-width="4"/>
-  <rect x="280" y="88" width="100" height="70" rx="4" fill="#202027" stroke="#3a3a44" stroke-width="4"/><circle cx="352" cy="108" r="9" fill="#ffc82c"/><polyline points="286,152 315,118 335,138 352,124 374,152" fill="none" stroke="#3b82f6" stroke-width="4" stroke-linejoin="round"/>
-  <g><rect x="45" y="288" width="40" height="44" rx="6" fill="#3b82f6"/><ellipse cx="55" cy="262" rx="12" ry="30" fill="#2f6b4a" transform="rotate(-20 55 262)"/><ellipse cx="75" cy="258" rx="12" ry="32" fill="#3a8a5e" transform="rotate(18 75 258)"/><ellipse cx="65" cy="250" rx="10" ry="34" fill="#2f6b4a"/></g>
+  <rect x="40" y="50" width="110" height="160" rx="6" fill="#1e1e24" stroke="#33333b" stroke-width="6"/><line x1="95" y1="50" x2="95" y2="210" stroke="#33333b" stroke-width="4"/><line x1="40" y1="130" x2="150" y2="130" stroke="#33333b" stroke-width="4"/>
+  <rect x="280" y="88" width="100" height="70" rx="4" fill="#202027" stroke="#3a3a44" stroke-width="4"/><circle cx="352" cy="108" r="9" fill="#ffc82c"/><polyline points="286,152 315,118 335,138 352,124 374,152" fill="none" stroke="#e8e4da" stroke-width="4" stroke-linejoin="round"/>
+  <g><rect x="45" y="288" width="40" height="44" rx="6" fill="#e8e4da"/><ellipse cx="55" cy="262" rx="12" ry="30" fill="#2f6b4a" transform="rotate(-20 55 262)"/><ellipse cx="75" cy="258" rx="12" ry="32" fill="#3a8a5e" transform="rotate(18 75 258)"/><ellipse cx="65" cy="250" rx="10" ry="34" fill="#2f6b4a"/></g>
   <ellipse cx="340" cy="398" rx="250" ry="34" fill="#25252c"/>
   <g class="item" data-item="sofa">
     <rect x="170" y="318" width="8" height="16" fill="#0f0f12"/><rect x="482" y="318" width="8" height="16" fill="#0f0f12"/>
@@ -636,7 +720,7 @@
     <rect x="180" y="198" width="146" height="58" rx="12" fill="#4d4d5a"/><rect x="334" y="198" width="146" height="58" rx="12" fill="#4d4d5a"/>
     <rect x="180" y="250" width="146" height="30" rx="9" fill="#555562"/><rect x="334" y="250" width="146" height="30" rx="9" fill="#555562"/>
     <rect x="135" y="222" width="42" height="100" rx="16" fill="#4a4a58"/><rect x="483" y="222" width="42" height="100" rx="16" fill="#4a4a58"/>
-    <rect x="194" y="212" width="46" height="40" rx="10" fill="#ffc82c" transform="rotate(-8 217 232)"/><rect x="420" y="212" width="46" height="40" rx="10" fill="#3b82f6" transform="rotate(8 443 232)"/>
+    <rect x="194" y="212" width="46" height="40" rx="10" fill="#ffc82c" transform="rotate(-8 217 232)"/><rect x="420" y="212" width="46" height="40" rx="10" fill="#e8e4da" transform="rotate(8 443 232)"/>
   </g>
   <g class="item" data-item="rack">
     <rect x="585" y="118" width="180" height="136" rx="6" fill="#2a2420"/>
@@ -649,7 +733,7 @@
   <g class="item" data-item="mesa">
     <rect x="272" y="356" width="6" height="30" fill="#6b5038"/><rect x="382" y="356" width="6" height="30" fill="#6b5038"/>
     <ellipse cx="330" cy="356" rx="80" ry="14" fill="#7d5f40"/><ellipse cx="330" cy="352" rx="80" ry="12" fill="#9c7a55"/>
-    <rect x="316" y="328" width="14" height="22" rx="4" fill="#3b82f6"/><rect x="342" y="340" width="28" height="7" rx="1" fill="#ffc82c"/>
+    <rect x="316" y="328" width="14" height="22" rx="4" fill="#e8e4da"/><rect x="342" y="340" width="28" height="7" rx="1" fill="#ffc82c"/>
   </g>
 </svg>
         </div>
@@ -674,11 +758,11 @@
     <rect x="235" y="330" width="330" height="24" rx="6" fill="#2f2f38"/><rect x="248" y="352" width="8" height="10" fill="#0f0f12"/><rect x="544" y="352" width="8" height="10" fill="#0f0f12"/>
     <rect x="232" y="266" width="336" height="68" rx="12" fill="#cfc9bb"/>
     <rect x="262" y="246" width="112" height="36" rx="14" fill="#eeeae0"/><rect x="426" y="246" width="112" height="36" rx="14" fill="#eeeae0"/>
-    <rect x="232" y="292" width="336" height="54" rx="12" fill="#3b82f6"/><rect x="232" y="288" width="336" height="14" rx="7" fill="#6aa5fa"/>
+    <rect x="232" y="292" width="336" height="54" rx="12" fill="#5a5a66"/><rect x="232" y="288" width="336" height="14" rx="7" fill="#74747f"/>
   </g>
   <g class="item" data-item="guarda">
     <rect x="660" y="66" width="125" height="266" rx="6" fill="#5b4733"/><rect x="655" y="60" width="135" height="10" rx="3" fill="#6b5540"/>
-    <rect x="670" y="80" width="44" height="236" rx="3" fill="#2a3443" opacity=".7"/><line x1="722" y1="72" x2="722" y2="326" stroke="#46372a" stroke-width="2"/>
+    <rect x="670" y="80" width="44" height="236" rx="3" fill="#2e2e35" opacity=".7"/><line x1="722" y1="72" x2="722" y2="326" stroke="#46372a" stroke-width="2"/>
     <rect x="716" y="186" width="4" height="26" rx="2" fill="#c9a77c"/><rect x="726" y="186" width="4" height="26" rx="2" fill="#c9a77c"/>
   </g>
 </svg>
@@ -691,15 +775,15 @@
   <line x1="220" y1="0" x2="220" y2="152" stroke="#2c2c31" stroke-width="3"/><circle cx="220" cy="210" r="110" fill="url(#gGlow)"/><polygon points="188,176 252,176 240,150 200,150" fill="#ffc82c"/>
   <ellipse cx="220" cy="392" rx="190" ry="28" fill="#25252c"/>
   <g class="item" data-item="cozinha">
-    <rect x="430" y="150" width="340" height="70" fill="#1f2530"/>
-    <g stroke="#2a3240" stroke-width="2"><line x1="430" y1="173" x2="770" y2="173"/><line x1="430" y1="196" x2="770" y2="196"/><line x1="490" y1="150" x2="490" y2="220"/><line x1="560" y1="150" x2="560" y2="220"/><line x1="630" y1="150" x2="630" y2="220"/><line x1="700" y1="150" x2="700" y2="220"/></g>
+    <rect x="430" y="150" width="340" height="70" fill="#222227"/>
+    <g stroke="#2c2c33" stroke-width="2"><line x1="430" y1="173" x2="770" y2="173"/><line x1="430" y1="196" x2="770" y2="196"/><line x1="490" y1="150" x2="490" y2="220"/><line x1="560" y1="150" x2="560" y2="220"/><line x1="630" y1="150" x2="630" y2="220"/><line x1="700" y1="150" x2="700" y2="220"/></g>
     <rect x="430" y="55" width="340" height="95" rx="6" fill="#5b4733"/>
     <g stroke="#46372a" stroke-width="2"><line x1="515" y1="60" x2="515" y2="146"/><line x1="600" y1="60" x2="600" y2="146"/><line x1="685" y1="60" x2="685" y2="146"/></g>
     <g fill="#c9a77c"><rect x="500" y="128" width="4" height="14" rx="2"/><rect x="526" y="128" width="4" height="14" rx="2"/><rect x="670" y="128" width="4" height="14" rx="2"/><rect x="696" y="128" width="4" height="14" rx="2"/></g>
     <rect x="430" y="228" width="340" height="104" rx="6" fill="#5b4733"/><rect x="422" y="218" width="356" height="12" rx="3" fill="#9a958b"/>
     <g stroke="#46372a" stroke-width="2"><line x1="515" y1="234" x2="515" y2="328"/><line x1="600" y1="234" x2="600" y2="328"/><line x1="685" y1="234" x2="685" y2="328"/></g>
     <g fill="#c9a77c"><rect x="500" y="244" width="4" height="14" rx="2"/><rect x="526" y="244" width="4" height="14" rx="2"/><rect x="670" y="244" width="4" height="14" rx="2"/><rect x="696" y="244" width="4" height="14" rx="2"/></g>
-    <rect x="612" y="211" width="66" height="8" rx="2" fill="#1a1a1e"/><ellipse cx="630" cy="211" rx="9" ry="2.5" fill="#3b82f6"/><ellipse cx="660" cy="211" rx="9" ry="2.5" fill="#3b82f6"/>
+    <rect x="612" y="211" width="66" height="8" rx="2" fill="#1a1a1e"/><ellipse cx="630" cy="211" rx="9" ry="2.5" fill="#e8e4da"/><ellipse cx="660" cy="211" rx="9" ry="2.5" fill="#e8e4da"/>
     <rect x="470" y="196" width="22" height="22" rx="4" fill="#ffc82c"/>
   </g>
   <g class="item" data-item="cadeiras">
@@ -708,7 +792,7 @@
   <g class="item" data-item="mesa">
     <rect x="110" y="282" width="8" height="52" fill="#6b5038"/><rect x="322" y="282" width="8" height="52" fill="#6b5038"/>
     <rect x="95" y="268" width="250" height="16" rx="4" fill="#9c7a55"/><rect x="95" y="280" width="250" height="6" rx="2" fill="#7d5f40"/>
-    <ellipse cx="220" cy="265" rx="24" ry="6" fill="#3b82f6"/><circle cx="212" cy="258" r="6" fill="#ffc82c"/><circle cx="226" cy="257" r="6" fill="#f59e0b"/>
+    <ellipse cx="220" cy="265" rx="24" ry="6" fill="#e8e4da"/><circle cx="212" cy="258" r="6" fill="#ffc82c"/><circle cx="226" cy="257" r="6" fill="#f59e0b"/>
   </g>
   <g class="item" data-item="cadeiras">
     <rect x="130" y="306" width="60" height="14" rx="5" fill="#4a4a58"/><rect x="134" y="318" width="5" height="18" fill="#2c2c31"/><rect x="181" y="318" width="5" height="18" fill="#2c2c31"/>
@@ -765,7 +849,7 @@
 
 <footer>
   <div class="wrap footer-inner">
-    <div class="logo"><span class="main">ATACADÃO</span> <span class="dos">DOS</span> <span class="main">MÓVEIS</span></div>
+    <div class="logo"><img class="logo-mark" src="assets/logo.webp" width="36" height="36" alt="" loading="lazy"><span><span class="main">ATACADÃO</span> <span class="dos">DOS</span> <span class="main">MÓVEIS</span></span></div>
     <div class="social-row" id="socialRow"></div>
   </div>
   <div class="wrap copy">© <span id="year"></span> Atacadão dos Móveis. Todos os direitos reservados.</div>
@@ -1139,6 +1223,67 @@
     });
   }
 
+  /* ---------- Logo interativa: inclina com o mouse, gira e solta faíscas ao tocar ---------- */
+  function setupBrand(){
+    var brand = document.getElementById('brand'), hint = document.getElementById('brandHint');
+    var hero = document.querySelector('.hero');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce){ hint.classList.add('off'); return; }
+
+    function tilt(x, y){ // x, y de -0.5 a 0.5
+      brand.style.setProperty('--ry', (x * 36) + 'deg');
+      brand.style.setProperty('--rx', (-y * 36) + 'deg');
+      brand.style.setProperty('--gx', (50 + x * 80) + '%');
+      brand.style.setProperty('--gy', (50 + y * 80) + '%');
+    }
+    // A logo "olha" para o mouse em qualquer lugar do topo.
+    hero.addEventListener('pointermove', function(e){
+      if(e.pointerType !== 'mouse') return;
+      var r = brand.getBoundingClientRect();
+      var x = (e.clientX - (r.left + r.width / 2)) / Math.max(r.width * 3, 300);
+      var y = (e.clientY - (r.top + r.height / 2)) / Math.max(r.height * 3, 300);
+      tilt(Math.max(-.5, Math.min(.5, x)), Math.max(-.5, Math.min(.5, y)));
+    });
+    hero.addEventListener('pointerleave', function(){ tilt(0, 0); });
+    // No celular: inclina com o aparelho (quando o navegador permite).
+    window.addEventListener('deviceorientation', function(e){
+      if(e.gamma == null) return;
+      tilt(Math.max(-.5, Math.min(.5, e.gamma / 60)), Math.max(-.5, Math.min(.5, (e.beta - 45) / 60)));
+    });
+    // Gira junto com a rolagem da página.
+    var pend = false;
+    window.addEventListener('scroll', function(){
+      if(pend) return; pend = true;
+      requestAnimationFrame(function(){ pend = false; brand.style.setProperty('--sr', (window.scrollY * 0.35) + 'deg'); });
+    }, { passive: true });
+
+    function sparks(n){
+      var cores = ['#ffc82c', '#ffffff', '#ffe08a', '#ffc82c'];
+      for(var i = 0; i < n; i++){
+        var sp = document.createElement('span'), ang = Math.random() * Math.PI * 2, d = 90 + Math.random() * 70;
+        sp.className = 'spark';
+        sp.style.background = cores[i % cores.length];
+        sp.style.setProperty('--dx', Math.cos(ang) * d + 'px');
+        sp.style.setProperty('--dy', Math.sin(ang) * d + 'px');
+        brand.appendChild(sp);
+        setTimeout(function(el){ return function(){ el.remove(); }; }(sp), 850);
+      }
+    }
+    function spin(){ brand.classList.remove('spin', 'wiggle'); void brand.offsetWidth; brand.classList.add('spin'); sparks(24); }
+
+    // Chama atenção sozinha: gira ao abrir e balança de vez em quando até a pessoa tocar.
+    var tocou = false;
+    setTimeout(spin, 1100);
+    var wig = setInterval(function(){
+      if(tocou || document.hidden) return;
+      brand.classList.remove('wiggle'); void brand.offsetWidth; brand.classList.add('wiggle');
+    }, 5000);
+    brand.addEventListener('click', function(){
+      tocou = true; clearInterval(wig); hint.classList.add('off');
+      spin();
+    });
+  }
+
   /* ---------- Efeitos do topo ---------- */
   function setupHeroFx(){
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1214,6 +1359,7 @@
   var amb = setupAmbientes();
   setupTicker(amb);
   setupHeroFx();
+  setupBrand();
   setupReveal();
 
   var pTele = fetch('data/televendas.json')

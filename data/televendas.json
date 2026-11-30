@@ -1,4 +1,5 @@
 [
   { "nome": "Televendas 1", "exibir": "(51) 98058-2000", "whatsapp": "5551980582000", "tel": "+5551980582000" },
-  { "nome": "Televendas 2", "exibir": "(51) 98617-6200", "whatsapp": "5551986176200", "tel": "+5551986176200" }
+  { "nome": "Televendas 2", "exibir": "(51) 98617-6200", "whatsapp": "5551986176200", "tel": "+5551986176200" },
+  { "nome": "Televendas 3", "exibir": "(51) 99485-9989", "whatsapp": "5551994859989", "tel": "+5551994859989" }
 ]

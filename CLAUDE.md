@@ -19,7 +19,9 @@ Conteúdo planejado originalmente a partir de um plano gerado no "ARKOM Genesis"
 
 - Tema escuro: fundo `#0b0b0c`
 - Cor de destaque amarela: `#ffc82c`
-- Cor de destaque azul: `#3b82f6`
+- **Sem azul** (decisão do dono): o azul `#3b82f6` foi retirado do site inteiro;
+  a identidade agora é preto + amarelo + branco, igual à logo (ATACADÃO e
+  MÓVEIS em branco, DOS em amarelo).
 - Fonte de títulos/destaque: **Archivo Black**
 - Fonte de texto: **Inter**
 
@@ -49,11 +51,15 @@ projeto peça explicitamente para mudar a identidade visual.
   Instagram (string ou lista). Dados reais: Alvorada (nome no site "Atacadão dos Móveis — Alvorada"; o Instagram continua @atacadaodosmoveis_original) e Partenon
   (Av. Bento Gonçalves — a antiga "Bento" é a mesma loja, por isso tem os dois
   Instagrams). A loja de Taquara NÃO deve aparecer no site (decisão do dono).
-- `data/televendas.json` — os 2 números centrais do Televendas (atendem todas as
+- `data/televendas.json` — os 3 números centrais do Televendas (atendem todas as
   lojas; ambos com WhatsApp).
 - `data/setores.json` — setores centrais da empresa (os setores NÃO são por
   loja). E-mails vieram da planilha "Contatos por Setor" e as descrições do doc
   "Estrutura da Empresa" (Claude Artifacts do dono).
+- `assets/` — logo oficial (`logo.webp`, recortada em círculo a partir da
+  imagem enviada pelo dono), `logo-180.png` (ícone de celular) e
+  `favicon.png`. A logo aparece no menu, no rodapé e grande no topo da página
+  (`#brand`: inclina com o mouse, anel girando, gira e solta faíscas ao tocar).
 - `CNAME` — contém `www.redeatacadaodosmoveis.com.br`, necessário para o GitHub
   Pages reconhecer o domínio customizado. Não apague nem renomeie este arquivo.
 - `README.md` — instruções rápidas de edição para o dono do negócio (não
