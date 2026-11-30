@@ -46,7 +46,7 @@ projeto peça explicitamente para mudar a identidade visual.
   O horário do selo "Aberto/Fechado agora" fica em `var HORARIO` (hora de
   Brasília).
 - `data/lojas.json` — lojas físicas: endereço, e-mail da loja, horário,
-  Instagram (string ou lista). Dados reais: Original (Alvorada) e Partenon
+  Instagram (string ou lista). Dados reais: Alvorada (nome no site "Atacadão dos Móveis — Alvorada"; o Instagram continua @atacadaodosmoveis_original) e Partenon
   (Av. Bento Gonçalves — a antiga "Bento" é a mesma loja, por isso tem os dois
   Instagrams). A loja de Taquara NÃO deve aparecer no site (decisão do dono).
 - `data/televendas.json` — os 2 números centrais do Televendas (atendem todas as
