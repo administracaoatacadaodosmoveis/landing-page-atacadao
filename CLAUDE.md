@@ -47,6 +47,12 @@ projeto peça explicitamente para mudar a identidade visual.
   elas podem substituir as ilustrações.
   O horário do selo "Aberto/Fechado agora" fica em `var HORARIO` (hora de
   Brasília).
+- `mandamentos.html` — página "Os 10 Mandamentos do Crescimento" (cultura interna,
+  pública por decisão do dono), com link "Mandamentos" no menu do topo e
+  "Nossos 10 Mandamentos" no rodapé; textos em `var MANDAMENTOS`. O PDF original
+  fica em `assets/10-mandamentos.pdf` (botão "Baixar em PDF").
+- Montagem: as equipes de montagem são **terceirizadas** (parceiras), não
+  próprias — nunca escrever "equipe própria" no site.
 - `data/lojas.json` — lojas físicas: endereço, e-mail da loja, horário,
   Instagram (string ou lista). Dados reais: Alvorada (nome no site "Atacadão dos Móveis — Alvorada"; o Instagram continua @atacadaodosmoveis_original) e Partenon
   (Av. Bento Gonçalves — a antiga "Bento" é a mesma loja, por isso tem os dois

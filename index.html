@@ -120,11 +120,12 @@
     @keyframes spark{ to{ transform: translate(var(--dx), var(--dy)) scale(.2); opacity:0; } }
   }
   .topnav{ display:flex; gap: 4px; margin-left: auto; margin-right: 8px; }
-  .topnav a{ text-decoration:none; color: var(--muted); font-weight: 700; font-size: 14px; padding: 8px 12px; border-radius: 9px; transition: color .15s, background .15s; }
+  .topnav a{ white-space: nowrap; text-decoration:none; color: var(--muted); font-weight: 700; font-size: 14px; padding: 8px 12px; border-radius: 9px; transition: color .15s, background .15s; }
   .topnav a.nav-tv{ color: #05230f; background: #22c55e; }
   .topnav a.nav-tv:hover{ color: #05230f; background: #22c55e; filter: brightness(1.08); }
   .topnav a:hover{ color: var(--text); background: var(--surface); }
   @media (max-width: 900px){ .topnav{ display:none; } }
+  @media (min-width: 901px) and (max-width: 1240px){ .topbar .logo > span{ display:none; } }
   .logo .main{ color: var(--text); }
   .hours-pill{
     display:flex; align-items:center; gap:8px;
@@ -475,6 +476,8 @@
   .social-row a svg, .link-btn svg{ width:16px; height:16px; }
   .link-btn.ig:hover{ border-color: #e1306c; }
   .copy{ color: var(--muted); font-size:12.5px; margin-top:18px; }
+  .copy .foot-link{ color: var(--text); font-weight:700; text-decoration:none; }
+  .copy .foot-link:hover{ color: var(--yellow); }
 
   /* ---------- Barra de progresso de leitura ---------- */
   .progress{
@@ -635,7 +638,7 @@
   <div class="wrap topbar-inner">
     <a class="logo" href="#" aria-label="Atacadão dos Móveis, voltar ao topo"><img class="logo-mark" src="assets/logo.webp" width="36" height="36" alt=""><span><span class="main">ATACADÃO</span> <span class="dos">DOS</span> <span class="main">MÓVEIS</span></span></a>
     <nav class="topnav" aria-label="Seções">
-      <a class="nav-tv" href="#televendas">Televendas</a><a href="#ambientes">Ambientes</a><a href="#lojas">Lojas</a><a href="#atendimento">Atendimento</a><a href="#instagram">Instagram</a>
+      <a class="nav-tv" href="#televendas">Televendas</a><a href="#ambientes">Ambientes</a><a href="#lojas">Lojas</a><a href="#atendimento">Atendimento</a><a href="#instagram">Instagram</a><a href="mandamentos.html">Mandamentos</a>
     </nav>
     <div class="hours-pill"><span class="dot"></span><span id="hoursLabel">Seg a Sex 9h–19h · Sáb 9h–18h · Dom 10h–17h</span></div>
   </div>
@@ -674,7 +677,7 @@
     <ul class="perks">
       <li><span class="perk-ico" aria-hidden="true">★</span><div><b>Maior variedade</b><span>Móveis e estofados para todos os ambientes</span></div></li>
       <li><span class="perk-ico" aria-hidden="true">$</span><div><b>Preço de atacado</b><span>O melhor preço do mercado, também no varejo</span></div></li>
-      <li><span class="perk-ico" aria-hidden="true">⚒</span><div><b>Montagem</b><span>Equipe própria de montagem em cada loja</span></div></li>
+      <li><span class="perk-ico" aria-hidden="true">⚒</span><div><b>Montagem</b><span>Feita por equipes terceirizadas parceiras</span></div></li>
       <li><span class="perk-ico" aria-hidden="true">✆</span><div><b>Atendimento direto</b><span>Contato direto com cada setor</span></div></li>
     </ul>
   </div>
@@ -852,7 +855,7 @@
     <div class="logo"><img class="logo-mark" src="assets/logo.webp" width="36" height="36" alt="" loading="lazy"><span><span class="main">ATACADÃO</span> <span class="dos">DOS</span> <span class="main">MÓVEIS</span></span></div>
     <div class="social-row" id="socialRow"></div>
   </div>
-  <div class="wrap copy">© <span id="year"></span> Atacadão dos Móveis. Todos os direitos reservados.</div>
+  <div class="wrap copy">© <span id="year"></span> Atacadão dos Móveis. Todos os direitos reservados. · <a class="foot-link" href="mandamentos.html">Nossos 10 Mandamentos</a></div>
 </footer>
 
 <a class="fab" id="fab" href="#ambientes" target="_blank" rel="noopener" aria-label="Falar com o Televendas no WhatsApp">
