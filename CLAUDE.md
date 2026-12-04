@@ -66,6 +66,12 @@ projeto peça explicitamente para mudar a identidade visual.
   imagem enviada pelo dono), `logo-180.png` (ícone de celular) e
   `favicon.png`. A logo aparece no menu, no rodapé e grande no topo da página
   (`#brand`: inclina com o mouse, anel girando, gira e solta faíscas ao tocar).
+- Contador de visitas e cliques: **GoatCounter** (sem cookies), painel em
+  `https://atacadaodosmoveis.goatcounter.com` (conta do dono). O script fica no
+  fim de `index.html` e `mandamentos.html`; `assets/contador.js` registra cliques
+  como eventos `clique-<tipo>/<onde>` (whatsapp, ligar, email, copiar-email,
+  como-chegar, instagram-<perfil>, abrir-mandamentos, baixar-pdf-mandamentos).
+  Não conta visitas em localhost.
 - `CNAME` — contém `www.redeatacadaodosmoveis.com.br`, necessário para o GitHub
   Pages reconhecer o domínio customizado. Não apague nem renomeie este arquivo.
 - `README.md` — instruções rápidas de edição para o dono do negócio (não
